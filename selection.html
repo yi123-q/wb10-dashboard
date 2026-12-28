@@ -1,373 +1,122 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>WB 冲量选品池</title>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WB 冲量选品池</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#0b1220;color:#e2e8f0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:14px}
-nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:13px;padding:7px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8}
-nav a.on{background:#1e293b;color:#5eead4;border-color:#5eead4}
+nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap} nav a{text-decoration:none;font-size:13px;padding:7px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8} nav a.on{background:#1e293b;color:#5eead4;border-color:#5eead4}
 h1{font-size:19px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-bottom:12px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{font-size:12px;padding:6px 11px;border-radius:99px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8;cursor:pointer}
-.chip.on{background:#5eead4;color:#0b1220;border-color:#5eead4;font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px} .chip{font-size:12px;padding:6px 11px;border-radius:99px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8;cursor:pointer} .chip.on{background:#5eead4;color:#0b1220;border-color:#5eead4;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s,border-color .12s}
-.card:hover{transform:translateY(-3px);border-color:#5eead4}
-.imgwrap{width:100%;aspect-ratio:1;background:#1e293b;overflow:hidden} .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
-.noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px}
-.bd{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tag{font-size:11px;color:#5eead4}
-.tt{font-size:12px;line-height:1.4;color:#e2e8f0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.mt div{background:#0b1220;border-radius:8px;padding:6px;text-align:center}
-.mt span{display:block;font-size:10px;color:#64748b} .mt b{font-size:13px;color:#e2e8f0}
-.mt .up{color:#34d399} .mt .down{color:#f87171}
-.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;align-items:center}
-.p,.b,.s{font-size:11px;padding:4px 7px;border-radius:6px}
-.p{background:#1e293b;color:#cbd5e1} .b{background:#422006;color:#fbbf24} .s{background:#4a044e;color:#f472b6;font-weight:700} .na{color:#64748b}
-.go{margin-left:auto;font-size:11px;color:#5eead4}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s,border-color .12s} .card:hover{transform:translateY(-3px);border-color:#5eead4}
+.imgwrap{width:100%;aspect-ratio:1;background:#1e293b;overflow:hidden} .imgwrap img{width:100%;height:100%;object-fit:cover;display:block} .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px}
+.bd{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1} .tag{font-size:11px;color:#5eead4} .tt{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:6px} .mt div{background:#0b1220;border-radius:8px;padding:6px;text-align:center} .mt span{display:block;font-size:10px;color:#64748b} .mt b{font-size:13px} .mt .up{color:#34d399} .mt .down{color:#f87171}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;align-items:center} .p,.b,.s{font-size:11px;padding:4px 7px;border-radius:6px} .p{background:#1e293b;color:#cbd5e1} .b{background:#422006;color:#fbbf24} .s{background:#4a044e;color:#f472b6;font-weight:700} .na{color:#64748b} .go{margin-left:auto;font-size:11px;color:#5eead4}
 .foot{color:#64748b;font-size:11px;margin-top:16px;line-height:1.6}
-/* 灯箱 */
-.overlay{display:none;position:fixed;inset:0;background:rgba(2,8,18,.92);z-index:50;overflow-y:auto;padding:14px}
-.overlay.on{display:block}
-.lb{max-width:640px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:14px;overflow:hidden}
-.lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#0f172a}
-.lb-title{font-size:13px;flex:1;line-height:1.4}
-.lb-x{width:30px;height:30px;border-radius:8px;border:1px solid #1e293b;background:#0b1220;color:#e2e8f0;font-size:16px;cursor:pointer;flex:none}
-.lb-body{padding:12px}
-.lb-body img{width:100%;border-radius:10px;margin-bottom:10px;display:block;background:#1e293b}
-.lb-count{font-size:11px;color:#64748b;margin:4px 14px 12px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(2,8,18,.92);z-index:50;overflow-y:auto;padding:14px} .overlay.on{display:block}
+.lb{max-width:640px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:14px;overflow:hidden} .lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#0f172a} .lb-title{font-size:13px;flex:1;line-height:1.4} .lb-x{width:30px;height:30px;border-radius:8px;border:1px solid #1e293b;background:#0b1220;color:#e2e8f0;font-size:16px;cursor:pointer;flex:none} .lb-body{padding:12px} .lb-body img{width:100%;border-radius:10px;margin-bottom:10px;display:block;background:#1e293b} .lb-count{font-size:11px;color:#64748b;margin:4px 14px 12px}
 </style></head><body>
 <nav><a class="on" href="selection.html">🐱 选品池</a><a href="/wb10-dashboard/">📊 十店监控看板</a></nav>
-<h1>WB 冲量选品池</h1>
-<div class="sub">23 候选 · 定价=保本价×1.15+5元 · 点卡片看详情大图</div>
+<h1>WB 冲量选品池</h1><div class="sub">23 候选 · 定价=保本价×1.15+5元 · 点卡片看详情大图</div>
 <div class="filters"><span class="chip on" data-cat="全部">全部</span><span class="chip" data-cat="猫玩具">🐱 猫玩具</span><span class="chip" data-cat="宠物梳">🐾 宠物梳</span><span class="chip" data-cat="收纳盒">📦 收纳盒</span><span class="chip" data-cat="厨房工具">🍳 厨房工具</span></div>
-<div class="grid"><div class="card" data-cat="宠物梳" onclick="openBox('1994881930')">
+<div class="grid"><div class="card" data-cat="宠物梳" data-sku="1994881930" onclick="openBox('1994881930')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/21565072701.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 2图</div>
-    <div class="tt">Расческа для кошек и собак, паровая щетка-чесалка для вычесывания шерсти</div>
-    <div class="mt">
-      <div><span>月销</span><b>29,300</b></div>
-      <div><span>动态</span><b class="up">+331.5%</b></div>
-      <div><span>退货</span><b>4.3%</b></div>
-      <div><span>重</span><b>74g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('3284119346')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 13图</div><div class="tt">Расческа для кошек и собак, паровая щетка-чесалка для вычесывания шерсти</div>
+  <div class="mt"><div><span>月销</span><b>29,300</b></div><div><span>动态</span><b class="up">+331.5%</b></div><div><span>退货</span><b>4.3%</b></div><div><span>重</span><b>74g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="3284119346" onclick="openBox('3284119346')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/12312716545.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 1图</div>
-    <div class="tt">Зажимы для пакетов кухонные металлические, 38мм, набор 12шт</div>
-    <div class="mt">
-      <div><span>月销</span><b>22,972</b></div>
-      <div><span>动态</span><b class="up">+53052.5%</b></div>
-      <div><span>退货</span><b>0%</b></div>
-      <div><span>重</span><b>43g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('1553095803')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 1图</div><div class="tt">Зажимы для пакетов кухонные металлические, 38мм, набор 12шт</div>
+  <div class="mt"><div><span>月销</span><b>22,972</b></div><div><span>动态</span><b class="up">+53052.5%</b></div><div><span>退货</span><b>0%</b></div><div><span>重</span><b>43g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="1553095803" onclick="openBox('1553095803')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/22597188933.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 15图</div>
-    <div class="tt">Волнистый нож для фигурной нарезки овощей: картофеля, моркови и огурцов</div>
-    <div class="mt">
-      <div><span>月销</span><b>15,886</b></div>
-      <div><span>动态</span><b class="up">+19%</b></div>
-      <div><span>退货</span><b>4.7%</b></div>
-      <div><span>重</span><b>102g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('3099036407')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 7图</div><div class="tt">Волнистый нож для фигурной нарезки овощей: картофеля, моркови и огурцов</div>
+  <div class="mt"><div><span>月销</span><b>15,886</b></div><div><span>动态</span><b class="up">+19%</b></div><div><span>退货</span><b>4.7%</b></div><div><span>重</span><b>102g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="3099036407" onclick="openBox('3099036407')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/20981170998.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 1图</div>
-    <div class="tt">Щипцы кухонные металлические, 28 см</div>
-    <div class="mt">
-      <div><span>月销</span><b>9,803</b></div>
-      <div><span>动态</span><b class="up">+71.5%</b></div>
-      <div><span>退货</span><b>6.6%</b></div>
-      <div><span>重</span><b>55g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('254057856')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 1图</div><div class="tt">Щипцы кухонные металлические, 28 см</div>
+  <div class="mt"><div><span>月销</span><b>9,803</b></div><div><span>动态</span><b class="up">+71.5%</b></div><div><span>退货</span><b>6.6%</b></div><div><span>重</span><b>55g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="254057856" onclick="openBox('254057856')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22376211424.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 15图</div>
-    <div class="tt">Силиконовый коврик для выпечки Chu-Do boksi для раскатки теста 40х30 см.</div>
-    <div class="mt">
-      <div><span>月销</span><b>8,676</b></div>
-      <div><span>动态</span><b class="up">+13.3%</b></div>
-      <div><span>退货</span><b>5.7%</b></div>
-      <div><span>重</span><b>69g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="宠物梳" onclick="openBox('5984994224')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 16图</div><div class="tt">Силиконовый коврик для выпечки Chu-Do boksi для раскатки теста 40х30 см.</div>
+  <div class="mt"><div><span>月销</span><b>8,676</b></div><div><span>动态</span><b class="up">+13.3%</b></div><div><span>退货</span><b>5.7%</b></div><div><span>重</span><b>69g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="宠物梳" data-sku="5984994224" onclick="openBox('5984994224')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc500/14633701476.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 13图</div>
-    <div class="tt">Пуходерка, расческа, дешеддер, чесалка для кошек, собак, животных</div>
-    <div class="mt">
-      <div><span>月销</span><b>7,897</b></div>
-      <div><span>动态</span><b class="up">+74.4%</b></div>
-      <div><span>退货</span><b>5.4%</b></div>
-      <div><span>重</span><b>86g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="宠物梳" onclick="openBox('1661319205')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 7图</div><div class="tt">Пуходерка, расческа, дешеддер, чесалка для кошек, собак, животных</div>
+  <div class="mt"><div><span>月销</span><b>7,897</b></div><div><span>动态</span><b class="up">+74.4%</b></div><div><span>退货</span><b>5.4%</b></div><div><span>重</span><b>86g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="宠物梳" data-sku="1661319205" onclick="openBox('1661319205')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc500/7386044138.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 15图</div>
-    <div class="tt">Паровая щетка для кошек и собак, Расческа/ Дешеддер/ Чесалка, Зеленая</div>
-    <div class="mt">
-      <div><span>月销</span><b>6,462</b></div>
-      <div><span>动态</span><b class="up">+73.5%</b></div>
-      <div><span>退货</span><b>3.8%</b></div>
-      <div><span>重</span><b>76g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('6032733166')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 13图</div><div class="tt">Паровая щетка для кошек и собак, Расческа/ Дешеддер/ Чесалка, Зеленая</div>
+  <div class="mt"><div><span>月销</span><b>6,462</b></div><div><span>动态</span><b class="up">+73.5%</b></div><div><span>退货</span><b>3.8%</b></div><div><span>重</span><b>76g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="6032733166" onclick="openBox('6032733166')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20685569810.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 1图</div>
-    <div class="tt">Коврик для кухонных полок, коврики для холодильника</div>
-    <div class="mt">
-      <div><span>月销</span><b>5,501</b></div>
-      <div><span>动态</span><b class="up">+20.8%</b></div>
-      <div><span>退货</span><b>7.5%</b></div>
-      <div><span>重</span><b>115g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="宠物梳" onclick="openBox('1994893563')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 1图</div><div class="tt">Коврик для кухонных полок, коврики для холодильника</div>
+  <div class="mt"><div><span>月销</span><b>5,501</b></div><div><span>动态</span><b class="up">+20.8%</b></div><div><span>退货</span><b>7.5%</b></div><div><span>重</span><b>115g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="宠物梳" data-sku="1994893563" onclick="openBox('1994893563')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/20694250624.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 15图</div>
-    <div class="tt">Расческа для кошек и собак, паровая щетка, чесалка, щетка для шерсти</div>
-    <div class="mt">
-      <div><span>月销</span><b>5,439</b></div>
-      <div><span>动态</span><b class="up">+136.4%</b></div>
-      <div><span>退货</span><b>4.8%</b></div>
-      <div><span>重</span><b>77g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="宠物梳" onclick="openBox('991464624')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 14图</div><div class="tt">Расческа для кошек и собак, паровая щетка, чесалка, щетка для шерсти</div>
+  <div class="mt"><div><span>月销</span><b>5,439</b></div><div><span>动态</span><b class="up">+136.4%</b></div><div><span>退货</span><b>4.8%</b></div><div><span>重</span><b>77g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="宠物梳" data-sku="991464624" onclick="openBox('991464624')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/20733160001.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 15图</div>
-    <div class="tt">Расческа для кошек, пуходерка, дешеддер, чесалка для кошек, собак, животных</div>
-    <div class="mt">
-      <div><span>月销</span><b>5,281</b></div>
-      <div><span>动态</span><b class="up">+13.9%</b></div>
-      <div><span>退货</span><b>5.7%</b></div>
-      <div><span>重</span><b>110g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 528₽</span><span class="s">售卖 669₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="宠物梳" onclick="openBox('1897323712')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 14图</div><div class="tt">Расческа для кошек, пуходерка, дешеддер, чесалка для кошек, собак, животных</div>
+  <div class="mt"><div><span>月销</span><b>5,281</b></div><div><span>动态</span><b class="up">+13.9%</b></div><div><span>退货</span><b>5.7%</b></div><div><span>重</span><b>110g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 528₽</span><span class="s">售卖 669₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="宠物梳" data-sku="1897323712" onclick="openBox('1897323712')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc500/7360602575.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐾 宠物梳 · 15图</div>
-    <div class="tt">Паровая щетка для кошек и собак, Расческа/ Дешеддер/ Чесалка</div>
-    <div class="mt">
-      <div><span>月销</span><b>3,670</b></div>
-      <div><span>动态</span><b class="up">+350.9%</b></div>
-      <div><span>退货</span><b>3.2%</b></div>
-      <div><span>重</span><b>72g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="猫玩具" onclick="openBox('921322345')">
+  <div class="bd"><div class="tag">🐾 宠物梳 · 13图</div><div class="tt">Паровая щетка для кошек и собак, Расческа/ Дешеддер/ Чесалка</div>
+  <div class="mt"><div><span>月销</span><b>3,670</b></div><div><span>动态</span><b class="up">+350.9%</b></div><div><span>退货</span><b>3.2%</b></div><div><span>重</span><b>72g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="猫玩具" data-sku="921322345" onclick="openBox('921322345')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-u/wc500/6625781022.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐱 猫玩具 · 15图</div>
-    <div class="tt">Мягкая игрушка для кошек и котят - рыба с кошачьей мятой "Красный карп" 20см</div>
-    <div class="mt">
-      <div><span>月销</span><b>3,188</b></div>
-      <div><span>动态</span><b class="up">+61.8%</b></div>
-      <div><span>退货</span><b>5.7%</b></div>
-      <div><span>重</span><b>17g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="厨房工具" onclick="openBox('831107881')">
+  <div class="bd"><div class="tag">🐱 猫玩具 · 4图</div><div class="tt">Мягкая игрушка для кошек и котят - рыба с кошачьей мятой "Красный карп" 20см</div>
+  <div class="mt"><div><span>月销</span><b>3,188</b></div><div><span>动态</span><b class="up">+61.8%</b></div><div><span>退货</span><b>5.7%</b></div><div><span>重</span><b>17g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="厨房工具" data-sku="831107881" onclick="openBox('831107881')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/22376222624.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🍳 厨房工具 · 15图</div>
-    <div class="tt">Силиконовый коврик для выпечки Chu-Do boksi для раскатки теста 40х30 см.</div>
-    <div class="mt">
-      <div><span>月销</span><b>2,524</b></div>
-      <div><span>动态</span><b class="up">+24.1%</b></div>
-      <div><span>退货</span><b>5.8%</b></div>
-      <div><span>重</span><b>68g</b></div>
-    </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="猫玩具" onclick="openBox('2527840997')">
+  <div class="bd"><div class="tag">🍳 厨房工具 · 14图</div><div class="tt">Силиконовый коврик для выпечки Chu-Do boksi для раскатки теста 40х30 см.</div>
+  <div class="mt"><div><span>月销</span><b>2,524</b></div><div><span>动态</span><b class="up">+24.1%</b></div><div><span>退货</span><b>5.8%</b></div><div><span>重</span><b>68g</b></div></div>
+  <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="猫玩具" data-sku="2527840997" onclick="openBox('2527840997')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/7728347702.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐱 猫玩具 · 15图</div>
-    <div class="tt">Игрушки для кошек, котов и котят / набор из 4 штук мячей</div>
-    <div class="mt">
-      <div><span>月销</span><b>2,394</b></div>
-      <div><span>动态</span><b class="up">+144.3%</b></div>
-      <div><span>退货</span><b>4%</b></div>
-      <div><span>重</span><b>14g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('819794189')">
+  <div class="bd"><div class="tag">🐱 猫玩具 · 5图</div><div class="tt">Игрушки для кошек, котов и котят / набор из 4 штук мячей</div>
+  <div class="mt"><div><span>月销</span><b>2,394</b></div><div><span>动态</span><b class="up">+144.3%</b></div><div><span>退货</span><b>4%</b></div><div><span>重</span><b>14g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="819794189" onclick="openBox('819794189')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/8474769733.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 2图</div>
-    <div class="tt">Корзина для хранения мелочей, 28.5х22х12 см</div>
-    <div class="mt">
-      <div><span>月销</span><b>1,030</b></div>
-      <div><span>动态</span><b class="up">+44.7%</b></div>
-      <div><span>退货</span><b>13.2%</b></div>
-      <div><span>重</span><b>305g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('5888532969')">
+  <div class="bd"><div class="tag">📦 收纳盒 · 11图</div><div class="tt">Корзина для хранения мелочей, 28.5х22х12 см</div>
+  <div class="mt"><div><span>月销</span><b>1,030</b></div><div><span>动态</span><b class="up">+44.7%</b></div><div><span>退货</span><b>13.2%</b></div><div><span>重</span><b>305g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="5888532969" onclick="openBox('5888532969')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/20578812705.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 1图</div>
-    <div class="tt">Органайзер для носков и нижнего белья, 2 шт., по 11 секций, 32*12*12 см, серый</div>
-    <div class="mt">
-      <div><span>月销</span><b>972</b></div>
-      <div><span>动态</span><b class="up">+108.9%</b></div>
-      <div><span>退货</span><b>8.6%</b></div>
-      <div><span>重</span><b>72g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="猫玩具" onclick="openBox('2436348246')">
+  <div class="bd"><div class="tag">📦 收纳盒 · 1图</div><div class="tt">Органайзер для носков и нижнего белья, 2 шт., по 11 секций, 32*12*12 см, серый</div>
+  <div class="mt"><div><span>月销</span><b>972</b></div><div><span>动态</span><b class="up">+108.9%</b></div><div><span>退货</span><b>8.6%</b></div><div><span>重</span><b>72g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="猫玩具" data-sku="2436348246" onclick="openBox('2436348246')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/7693210974.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐱 猫玩具 · 15图</div>
-    <div class="tt">Звенящие мячики игрушки для кошек 6 шт.</div>
-    <div class="mt">
-      <div><span>月销</span><b>888</b></div>
-      <div><span>动态</span><b class="up">+50.2%</b></div>
-      <div><span>退货</span><b>6.1%</b></div>
-      <div><span>重</span><b>40g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('5517625527')">
+  <div class="bd"><div class="tag">🐱 猫玩具 · 3图</div><div class="tt">Звенящие мячики игрушки для кошек 6 шт.</div>
+  <div class="mt"><div><span>月销</span><b>888</b></div><div><span>动态</span><b class="up">+50.2%</b></div><div><span>退货</span><b>6.1%</b></div><div><span>重</span><b>40g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="5517625527" onclick="openBox('5517625527')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/20390617095.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 15图</div>
-    <div class="tt">Органайзер для хранения вещей 28х28х13 см</div>
-    <div class="mt">
-      <div><span>月销</span><b>858</b></div>
-      <div><span>动态</span><b class="up">+2%</b></div>
-      <div><span>退货</span><b>11.9%</b></div>
-      <div><span>重</span><b>100g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="猫玩具" onclick="openBox('2258463554')">
+  <div class="bd"><div class="tag">📦 收纳盒 · 11图</div><div class="tt">Органайзер для хранения вещей 28х28х13 см</div>
+  <div class="mt"><div><span>月销</span><b>858</b></div><div><span>动态</span><b class="up">+2%</b></div><div><span>退货</span><b>11.9%</b></div><div><span>重</span><b>100g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="猫玩具" data-sku="2258463554" onclick="openBox('2258463554')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/7693030666.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐱 猫玩具 · 15图</div>
-    <div class="tt">Игрушки для кошек Мышки / набор 5 штук</div>
-    <div class="mt">
-      <div><span>月销</span><b>834</b></div>
-      <div><span>动态</span><b class="up">+136%</b></div>
-      <div><span>退货</span><b>5.2%</b></div>
-      <div><span>重</span><b>13g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('2211940493')">
+  <div class="bd"><div class="tag">🐱 猫玩具 · 3图</div><div class="tt">Игрушки для кошек Мышки / набор 5 штук</div>
+  <div class="mt"><div><span>月销</span><b>834</b></div><div><span>动态</span><b class="up">+136%</b></div><div><span>退货</span><b>5.2%</b></div><div><span>重</span><b>13g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="2211940493" onclick="openBox('2211940493')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/7695036977.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 2图</div>
-    <div class="tt">Корзина для хранения LaDom Миди 32х20,5х14 см, бежевая, прямоугольная</div>
-    <div class="mt">
-      <div><span>月销</span><b>682</b></div>
-      <div><span>动态</span><b class="up">+60.3%</b></div>
-      <div><span>退货</span><b>16.3%</b></div>
-      <div><span>重</span><b>397g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="猫玩具" onclick="openBox('1184551836')">
+  <div class="bd"><div class="tag">📦 收纳盒 · 12图</div><div class="tt">Корзина для хранения LaDom Миди 32х20,5х14 см, бежевая, прямоугольная</div>
+  <div class="mt"><div><span>月销</span><b>682</b></div><div><span>动态</span><b class="up">+60.3%</b></div><div><span>退货</span><b>16.3%</b></div><div><span>重</span><b>397g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="猫玩具" data-sku="1184551836" onclick="openBox('1184551836')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-5/wc500/6754987409.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">🐱 猫玩具 · 15图</div>
-    <div class="tt">Мячики для кошек / Набор из 5 штук мячей / Игрушка для кошек мягкий шарик из EVA</div>
-    <div class="mt">
-      <div><span>月销</span><b>503</b></div>
-      <div><span>动态</span><b class="up">+181.3%</b></div>
-      <div><span>退货</span><b>7.2%</b></div>
-      <div><span>重</span><b>13g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('4792994185')">
+  <div class="bd"><div class="tag">🐱 猫玩具 · 2图</div><div class="tt">Мячики для кошек / Набор из 5 штук мячей / Игрушка для кошек мягкий шарик из EVA</div>
+  <div class="mt"><div><span>月销</span><b>503</b></div><div><span>动态</span><b class="up">+181.3%</b></div><div><span>退货</span><b>7.2%</b></div><div><span>重</span><b>13g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="4792994185" onclick="openBox('4792994185')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/14054510657.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 1图</div>
-    <div class="tt">Корзинка для хранения Violet Лофт пластиковая, органайзер в ванную и на кухню, д</div>
-    <div class="mt">
-      <div><span>月销</span><b>501</b></div>
-      <div><span>动态</span><b class="up">+46.9%</b></div>
-      <div><span>退货</span><b>20.8%</b></div>
-      <div><span>重</span><b>87g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div><div class="card" data-cat="收纳盒" onclick="openBox('489118179')">
+  <div class="bd"><div class="tag">📦 收纳盒 · 1图</div><div class="tt">Корзинка для хранения Violet Лофт пластиковая, органайзер в ванную и на кухню, д</div>
+  <div class="mt"><div><span>月销</span><b>501</b></div><div><span>动态</span><b class="up">+46.9%</b></div><div><span>退货</span><b>20.8%</b></div><div><span>重</span><b>87g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">点看详情↗</span></div></div></div><div class="card" data-cat="收纳盒" data-sku="489118179" onclick="openBox('489118179')">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/7247239998.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
-  <div class="bd">
-    <div class="tag">📦 收纳盒 · 1图</div>
-    <div class="tt">Органайзер для хранения вещей, носков и нижнего белья "Серый" 30х15х11см</div>
-    <div class="mt">
-      <div><span>月销</span><b>371</b></div>
-      <div><span>动态</span><b class="up">+153.4%</b></div>
-      <div><span>退货</span><b>9.5%</b></div>
-      <div><span>重</span><b>156g</b></div>
-    </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 648₽</span><span class="s">售卖 807₽</span><span class="go">点看详情↗</span></div>
-  </div>
-</div></div>
-<div class="foot">图来自 Ozon 前台+详情页；月销/动态/退货/重量=上品帮真实数据；厨房工具采购价待核源。生成 2026-12-28。</div>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeBox()">
-  <div class="lb">
-    <div class="lb-head"><div class="lb-title" id="lbTitle"></div><button class="lb-x" onclick="closeBox()">✕</button></div>
-    <div class="lb-count" id="lbCount"></div>
-    <div class="lb-body" id="lbBody"></div>
-  </div>
-</div>
+  <div class="bd"><div class="tag">📦 收纳盒 · 1图</div><div class="tt">Органайзер для хранения вещей, носков и нижнего белья "Серый" 30х15х11см</div>
+  <div class="mt"><div><span>月销</span><b>371</b></div><div><span>动态</span><b class="up">+153.4%</b></div><div><span>退货</span><b>9.5%</b></div><div><span>重</span><b>156g</b></div></div>
+  <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 648₽</span><span class="s">售卖 807₽</span><span class="go">点看详情↗</span></div></div></div></div>
+<div class="foot">图来自 Ozon 商品页自己的画廊（已剔除相关推荐）；月销/动态/退货/重量=上品帮真实数据；厨房工具采购价待核源。生成 2026-12-28。</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeBox()"><div class="lb"><div class="lb-head"><div class="lb-title" id="lbTitle"></div><button class="lb-x" onclick="closeBox()">✕</button></div><div class="lb-count" id="lbCount"></div><div class="lb-body" id="lbBody"></div></div></div>
 <script>
-const GALLERY = {"1994881930": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/21565072701.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/21565072701.jpg"], "3284119346": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/12312716545.jpg"], "1553095803": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/22597188933.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/11938174464.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/7940559614.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc500/21890698056.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/22510942309.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/20458292975.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/21983418080.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/9623943575.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc500/8047018584.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/22405995243.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/22651877800.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/15186450419.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc500/7353261780.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/20105440217.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-w/wc500/20540289560.jpg"], "3099036407": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/20981170998.jpg"], "254057856": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc1000/22376211424.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/20906266469.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/11938174464.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/20359595240.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/22800731621.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/10219889764.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc500/22708044307.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc500/13789016047.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/22405995243.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/14422416822.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/14242735167.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/9290837525.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc500/8870644462.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/21822107758.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc500/15465540359.jpg"], "5984994224": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/14633701476.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/7248908914.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/7700080557.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/22212478206.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/22023338548.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/21387778595.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/14832355078.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-p/wc500/6447810289.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22057211392.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/21228413090.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/22012903936.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/7312716553.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/13567886711.jpg"], "1661319205": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc1000/7386044138.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-g/wc500/6626939488.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/21565072701.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc500/13051254855.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/22567795846.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc500/21680923742.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/14832355078.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22057211392.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/21228413090.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/10256965428.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20802485930.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/11816336357.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/11312527538.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/7688680060.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/11843411938.jpg"], "6032733166": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20685569810.jpg"], "1994893563": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc1000/20694250624.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc500/7360602575.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/8939466251.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/7514947916.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/20624974014.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc500/13051254855.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/21966553669.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc500/21021432646.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/14545609120.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/7700080557.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc500/20125285115.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-g/wc500/6626939488.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/22212478206.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc500/12049193163.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/7917480747.jpg"], "991464624": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/20733160001.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/7700080557.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/20416732320.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/14832355078.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/14751795864.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/20003538642.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-v/wc500/22640113291.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/22023338548.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/21967203005.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/21387778595.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20802485930.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/8047378489.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/21198402642.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/21844026613.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc500/22710270331.jpg"], "1897323712": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc1000/7360602575.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/22012287767.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22303301308.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/21565977438.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/22706286114.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/22570592765.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/22055938194.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc500/22142560644.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/7650160198.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/11137776813.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/22631914857.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/21225557721.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/7248908914.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/10463107421.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/20859007798.jpg"], "921322345": ["https://ir-20.ozonstatic.cn/s3/multimedia-u/wc1000/6625781022.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc500/8638116970.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/22223782167.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/22223781389.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/22012284665.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/22055938194.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/7693210974.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc500/9494714916.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-x/wc500/15109657629.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/11900042624.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc500/22142560644.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/11137776813.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/13138555013.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc500/22657711056.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-p/wc500/22359383665.jpg"], "831107881": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc1000/22376222624.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc500/11938174464.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/22485503727.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc500/22491183143.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/20359595240.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc500/13789016047.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/10219889764.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/22405995243.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/22800731621.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/8928487016.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/21978445565.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/20458292975.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/22480327779.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc500/7239696375.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/14390472687.jpg"], "2527840997": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc1000/7728347702.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/7472654077.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-5/wc500/6754987409.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/7693030666.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/7917477964.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc500/22012280452.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc500/9894465479.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/12966672167.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/22810632623.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/7706524141.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/21549397084.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/8330161937.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/7693118294.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/21016365850.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc500/8833618862.jpg"], "819794189": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/8474769733.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc1000/8474769733.jpg"], "5888532969": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/20578812705.jpg"], "2436348246": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc1000/7693210974.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/7472654077.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/7382824400.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-5/wc500/6754987409.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/7693030666.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/22142563976.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/11137776813.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/13138555013.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/8985359637.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/22154612006.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/7304413335.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc500/9163438474.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/7917475433.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-v/wc500/15462553459.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc500/22657711056.jpg"], "5517625527": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/20390617095.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/22260841986.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc500/9103152842.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc500/15142101091.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc500/21454299407.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-p/wc500/14788722157.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc500/9022164555.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc500/21808100825.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc500/7330537879.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/7307086580.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/21640075822.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/9526415126.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/6942959686.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/14455249221.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc500/20763030791.jpg"], "2258463554": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc1000/7693030666.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/22012288178.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/7693210974.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/7382824400.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/8330161937.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-5/wc500/6754987409.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/22142563976.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/22810632623.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/11150115226.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/10223533698.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/9666224114.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/9666224697.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/7359766958.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/8728628523.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/7700271488.jpg"], "2211940493": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/7695036977.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/7695036977.jpg"], "1184551836": ["https://ir-20.ozonstatic.cn/s3/multimedia-5/wc1000/6754987409.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/22012288178.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/7728347702.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22154611804.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/11150115226.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/7693030666.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc500/22810632623.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/21978557068.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/14646633568.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/7359766958.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc500/13692179122.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/22739725592.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc500/7917480747.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc500/7700271488.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/7177564489.jpg"], "4792994185": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/14054510657.jpg"], "489118179": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/7247239998.jpg"]};
-function openBox(sku) {
-  const imgs = GALLERY[sku] || [];
-  const card = [...document.querySelectorAll('.card')].find(c => c.querySelector('.tt'));
-  document.getElementById('lbTitle').textContent = (document.querySelector('.card[data-cat]') && GALLERY[sku]) ? '' : '';
-  // 用卡片标题
-  const all = document.querySelectorAll('.card');
-  let title = '';
-  for (const c of all) { if (c.onclick && c.getAttribute('onclick').includes(sku)) { title = c.querySelector('.tt').textContent; break; } }
-  document.getElementById('lbTitle').textContent = title;
-  document.getElementById('lbCount').textContent = imgs.length + ' 张图';
-  document.getElementById('lbBody').innerHTML = imgs.map(u => '<img src="'+u+'" referrerpolicy="no-referrer" loading="lazy">').join('');
-  document.getElementById('overlay').classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-function closeBox() { document.getElementById('overlay').classList.remove('on'); document.body.style.overflow=''; }
-const chips=[...document.querySelectorAll('.chip')], cds=[...document.querySelectorAll('.card')];
-chips.forEach(ch=>ch.onclick=()=>{chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');
-  const c=ch.dataset.cat; cds.forEach(cd=>{cd.style.display=(c==='全部'||cd.dataset.cat===c)?'':'none';});});
-</script>
-</body></html>
+const GALLERY = {"1994881930": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/21565072701.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/7606949493.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/7606949578.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7606949376.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/7606977406.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc1000/7606977411.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc1000/7618917590.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/7618917651.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-x/wc1000/7618917561.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc1000/7618917663.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7618915740.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-v/wc1000/7325406967.jpg", "https://ir-20.ozonstatic.cn/s3/video-69/01JXAGTKG8EARYV1V1QZ6VQAY8/cover/wc1000/cover.jpg"], "3284119346": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/12312716545.jpg"], "1553095803": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/22597188933.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc1000/22597189674.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc1000/22597188474.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc1000/22597193645.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc1000/22597190620.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/22597190688.jpg", "https://ir-20.ozonstatic.cn/s3/video-41/01J16T3HZRWX9JQ5REFBH26N50/cover/wc1000/cover.jpg"], "3099036407": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/20981170998.jpg"], "254057856": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc1000/22376211424.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-o/wc1000/6823902300.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-u/wc1000/6823902306.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-h/wc1000/6823902293.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-w/wc1000/6823902308.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-s/wc1000/6823902304.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-z/wc1000/6823902311.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-i/wc1000/6823902294.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-q/wc1000/6823902302.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-t/wc1000/6823902305.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-0/wc1000/6823902312.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-p/wc1000/6823902301.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-v/wc1000/6823902307.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc1000/9205513103.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc1000/21268887962.jpg", "https://ir-20.ozonstatic.cn/s3/video-46/01J35ERN79969YGP5ZK33EBXQ1/cover/wc1000/cover.jpg"], "5984994224": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/14633701476.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc1000/14633700509.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/14633693511.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc1000/14633685922.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc1000/14633692103.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc1000/14633688714.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc1000/14633692237.jpg"], "1661319205": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc1000/7386044138.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7394741832.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/7394741829.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/7459722672.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/7470250925.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc1000/7539134475.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/7537335849.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc1000/7394741830.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc1000/7394741831.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc1000/7394741826.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc1000/7394741828.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc1000/7125287357.jpg", "https://ir-20.ozonstatic.cn/s3/video-50/01J7M20F19DR4DYC83R6WPBRV2/cover/wc1000/cover.jpg"], "6032733166": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20685569810.jpg"], "1994893563": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc1000/20694250624.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc1000/7606946131.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc1000/7606946222.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc1000/7606946176.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/7606965867.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc1000/7606965856.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc1000/7618915747.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-p/wc1000/7618915753.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/7618915749.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc1000/7618915756.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc1000/7618915764.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7618915740.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-v/wc1000/7325406967.jpg", "https://ir-20.ozonstatic.cn/s3/video-70/01JXAGQ26AR2RTYF1KXYYM2R3B/cover/wc1000/cover.jpg"], "991464624": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/20733160001.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc1000/11285444141.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/11285442996.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-v/wc1000/11285448151.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc1000/11285442877.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc1000/11285449148.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/11285446191.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-w/wc1000/7417770836.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc1000/7417770839.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7417770852.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/7417770845.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-r/wc1000/10790210043.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc1000/7236764188.jpg", "https://ir-20.ozonstatic.cn/s3/video-67/01JQ981A0PJVVTZA95RVXP27Y6/cover/wc1000/cover.jpg"], "1897323712": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc1000/7360602575.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/7414383310.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/7470250925.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc1000/7414383312.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-h/wc1000/7459737605.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-3/wc1000/7539134475.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc1000/7539136280.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-x/wc1000/7414383309.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc1000/7414383326.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc1000/7414383278.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc1000/7414383499.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc1000/7369776050.jpg", "https://ir-20.ozonstatic.cn/s3/video-50/01J7M20F19DR4DYC83R6WPBRV2/cover/wc1000/cover.jpg"], "921322345": ["https://ir-20.ozonstatic.cn/s3/multimedia-u/wc1000/6625781022.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-z/wc1000/6625781027.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-x/wc1000/6625781025.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-w/wc1000/6625781024.jpg"], "831107881": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc1000/22376222624.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-a/wc1000/6520531678.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-9/wc1000/6520531677.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-f/wc1000/6520531683.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-6/wc1000/6520531674.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-c/wc1000/6520531680.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-8/wc1000/6520531676.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-7/wc1000/6520531675.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-b/wc1000/6520531679.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-e/wc1000/6520531682.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-5/wc1000/6520531673.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc1000/9205513103.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc1000/21268878020.jpg", "https://ir-20.ozonstatic.cn/s3/video-20/01HTJ55DM1N1J5CFX73KRWAJFT/cover/wc1000/cover.jpg"], "2527840997": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc1000/7728347702.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc1000/7444925614.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/7444925613.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/7728347662.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-w/wc1000/7728347696.jpg"], "819794189": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc1000/8474769733.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-8/wc1000/8474770052.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/8474769813.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/8474769600.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/8474769862.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc1000/8474769857.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-7/wc1000/6495317671.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-f/wc1000/6495317787.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-d/wc1000/6495317749.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-g/wc1000/6495317860.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc1000/8285190796.jpg"], "5888532969": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/20578812705.jpg"], "2436348246": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc1000/7693210974.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc1000/7444925611.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc1000/7444925603.jpg"], "5517625527": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc1000/20390617095.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc1000/15435418969.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc1000/15435418883.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-w/wc1000/15435419396.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-7/wc1000/15435418939.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc1000/15435418286.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-0/wc1000/15435419508.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-b/wc1000/15435420023.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc1000/15435419841.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/15435418080.jpg", "https://ir-20.ozonstatic.cn/s3/video-62/01K5A18Y987M01RMYFJ2CSMK84/cover/wc1000/cover.jpg"], "2258463554": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc1000/7693030666.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc1000/7693452093.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-z/wc1000/7444925603.jpg"], "2211940493": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc1000/7695036977.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc1000/7695036960.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-p/wc1000/7695037033.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc1000/7695037045.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc1000/7695037027.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-j/wc1000/7695036991.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-s/wc1000/7695037036.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-x/wc1000/7581263325.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-c/wc1000/7581263340.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-y/wc1000/7581263326.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc1000/7581263342.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-1-m/wc1000/7581263350.jpg"], "1184551836": ["https://ir-20.ozonstatic.cn/s3/multimedia-5/wc1000/6754987409.jpg", "https://ir-20.ozonstatic.cn/s3/multimedia-0/wc1000/6771438360.jpg"], "4792994185": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/14054510657.jpg"], "489118179": ["https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/7247239998.jpg"]};
+function openBox(sku){const imgs=GALLERY[sku]||[];let title='';for(const c of document.querySelectorAll('.card')){if(c.dataset.sku===sku){title=c.querySelector('.tt').textContent;break;}}
+document.getElementById('lbTitle').textContent=title;document.getElementById('lbCount').textContent=imgs.length+' 张图';document.getElementById('lbBody').innerHTML=imgs.map(u=>'<img src="'+u+'" referrerpolicy="no-referrer" loading="lazy">').join('');document.getElementById('overlay').classList.add('on');document.body.style.overflow='hidden';}
+function closeBox(){document.getElementById('overlay').classList.remove('on');document.body.style.overflow='';}
+const chips=[...document.querySelectorAll('.chip')],cds=[...document.querySelectorAll('.card')];
+chips.forEach(ch=>ch.onclick=()=>{chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');const c=ch.dataset.cat;cds.forEach(cd=>{cd.style.display=(c==='全部'||cd.dataset.cat===c)?'':'none';});});
+</script></body></html>
