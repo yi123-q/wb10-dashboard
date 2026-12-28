@@ -1,10 +1,17 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>WB 冲量选品池</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#0b1220;color:#e2e8f0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:16px}
-h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-bottom:16px}
+*{box-sizing:border-box} body{margin:0;background:#0b1220;color:#e2e8f0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:14px}
+nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;padding:7px 12px;border-radius:8px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8}
+nav a.on{background:#1e293b;color:#5eead4;border-color:#5eead4}
+h1{font-size:19px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-bottom:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:12px;padding:6px 11px;border-radius:99px;background:#0f172a;border:1px solid #1e293b;color:#94a3b8;cursor:pointer}
+.chip.on{background:#5eead4;color:#0b1220;border-color:#5eead4;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-3px);border-color:#5eead4}
 .imgwrap{width:100%;aspect-ratio:1;background:#1e293b;overflow:hidden} .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
 .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px}
 .bd{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -14,14 +21,17 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
 .mt div{background:#0b1220;border-radius:8px;padding:6px;text-align:center}
 .mt span{display:block;font-size:10px;color:#64748b} .mt b{font-size:13px;color:#e2e8f0}
 .mt .up{color:#34d399} .mt .down{color:#f87171}
-.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;align-items:center}
 .p,.b,.s{font-size:11px;padding:4px 7px;border-radius:6px}
 .p{background:#1e293b;color:#cbd5e1} .b{background:#422006;color:#fbbf24} .s{background:#4a044e;color:#f472b6;font-weight:700} .na{color:#64748b}
+.go{margin-left:auto;font-size:11px;color:#5eead4}
 .foot{color:#64748b;font-size:11px;margin-top:16px;line-height:1.6}
 </style></head><body>
+<nav><a class="on" href="selection.html">🐱 选品池</a><a href="/wb10-dashboard/">📊 十店监控看板</a></nav>
 <h1>WB 冲量选品池</h1>
-<div class="sub">4 类目 · 23 候选 · 定价=保本价×1.15+5元 · 采购价为1688参考（待核源已标注）</div>
-<div class="grid"><div class="card">
+<div class="sub">23 候选 · 定价=保本价×1.15+5元 · 点卡片看 Ozon 详情大图</div>
+<div class="filters"><span class="chip on" data-cat="全部">全部</span><span class="chip" data-cat="猫玩具">🐱 猫玩具</span><span class="chip" data-cat="宠物梳">🐾 宠物梳</span><span class="chip" data-cat="收纳盒">📦 收纳盒</span><span class="chip" data-cat="厨房工具">🍳 厨房工具</span></div>
+<div class="grid"><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/расческа-для-кошек-и-собак-паровая-щетка-чесалка-для-вычесывания-шерсти-1994881930/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/21565072701.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -32,9 +42,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>4.3%</b></div>
       <div><span>重</span><b>74g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/зажимы-для-пакетов-кухонные-металлические-38мм-набор-12шт-3284119346/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-1/wc500/12312716545.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -45,9 +55,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>0%</b></div>
       <div><span>重</span><b>43g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/волнистый-нож-для-фигурной-нарезки-овощей-картофеля-моркови-и-огурцов-1553095803/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-l/wc500/22597188933.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -58,9 +68,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>4.7%</b></div>
       <div><span>重</span><b>102g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/щипцы-кухонные-металлические-28-см-3099036407/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-i/wc500/20981170998.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -71,9 +81,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>6.6%</b></div>
       <div><span>重</span><b>55g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/силиконовый-коврик-для-выпечки-chu-do-boksi-для-раскатки-теста-40х30-см-254057856/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-g/wc500/22376211424.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -84,9 +94,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.7%</b></div>
       <div><span>重</span><b>69g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/пуходерка-расческа-дешеддер-чесалка-для-кошек-собак-животных-5984994224/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-o/wc500/14633701476.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -97,9 +107,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.4%</b></div>
       <div><span>重</span><b>86g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/паровая-щетка-для-кошек-и-собак-расческа-дешеддер-чесалка-зеленая-1661319205/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-q/wc500/7386044138.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -110,9 +120,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>3.8%</b></div>
       <div><span>重</span><b>76g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/коврик-для-кухонных-полок-коврики-для-холодильника-6032733166/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-e/wc500/20685569810.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -123,9 +133,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>7.5%</b></div>
       <div><span>重</span><b>115g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/расческа-для-кошек-и-собак-паровая-щетка-чесалка-щетка-для-шерсти-1994893563/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-4/wc500/20694250624.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -136,9 +146,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>4.8%</b></div>
       <div><span>重</span><b>77g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/расческа-для-кошек-пуходерка-дешеддер-чесалка-для-кошек-собак-животных-991464624/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/20733160001.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -149,9 +159,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.7%</b></div>
       <div><span>重</span><b>110g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 528₽</span><span class="s">售卖 669₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 528₽</span><span class="s">售卖 669₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="宠物梳" href="https://www.ozon.ru/product/паровая-щетка-для-кошек-и-собак-расческа-дешеддер-чесалка-1897323712/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-n/wc500/7360602575.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐾 宠物梳</div>
@@ -162,9 +172,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>3.2%</b></div>
       <div><span>重</span><b>72g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.5</span><span class="b">保本 419₽</span><span class="s">售卖 544₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="猫玩具" href="https://www.ozon.ru/product/мягкая-игрушка-для-кошек-и-котят-рыба-с-кошачьей-мятой-красный-карп-20см-921322345/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-u/wc500/6625781022.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐱 猫玩具</div>
@@ -175,9 +185,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.7%</b></div>
       <div><span>重</span><b>17g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="厨房工具" href="https://www.ozon.ru/product/силиконовый-коврик-для-выпечки-chu-do-boksi-для-раскатки-теста-40х30-см-831107881/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-k/wc500/22376222624.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🍳 厨房工具</div>
@@ -188,9 +198,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.8%</b></div>
       <div><span>重</span><b>68g</b></div>
     </div>
-    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span></div>
+    <div class="pl"><span class="p na">采购/保本/售卖 待核源</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="猫玩具" href="https://www.ozon.ru/product/игрушки-для-кошек-котов-и-котят-набор-из-4-штук-мячей-2527840997/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-2/wc500/7728347702.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐱 猫玩具</div>
@@ -201,9 +211,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>4%</b></div>
       <div><span>重</span><b>14g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/корзина-для-хранения-мелочей-28-5х22х12-см-819794189/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-d/wc500/8474769733.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -214,9 +224,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>13.2%</b></div>
       <div><span>重</span><b>305g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/органайзер-для-носков-и-нижнего-белья-2-шт-по-11-секций-32-12-12-см-серый-5888532969/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-9/wc500/20578812705.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -227,9 +237,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>8.6%</b></div>
       <div><span>重</span><b>72g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="猫玩具" href="https://www.ozon.ru/product/звенящие-мячики-игрушки-для-кошек-6-шт-2436348246/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-u/wc500/7693210974.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐱 猫玩具</div>
@@ -240,9 +250,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>6.1%</b></div>
       <div><span>重</span><b>40g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/органайзер-для-хранения-вещей-28х28х13-см-5517625527/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-f/wc500/20390617095.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -253,9 +263,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>11.9%</b></div>
       <div><span>重</span><b>100g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="猫玩具" href="https://www.ozon.ru/product/игрушки-для-кошек-мышки-набор-5-штук-2258463554/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-a/wc500/7693030666.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐱 猫玩具</div>
@@ -266,9 +276,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>5.2%</b></div>
       <div><span>重</span><b>13g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/корзина-для-хранения-ladom-миди-32х20-5х14-см-бежевая-прямоугольная-2211940493/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-5/wc500/7695036977.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -279,9 +289,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>16.3%</b></div>
       <div><span>重</span><b>397g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 881₽</span><span class="s">售卖 1075₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="猫玩具" href="https://www.ozon.ru/product/мячики-для-кошек-набор-из-5-штук-мячей-игрушка-для-кошек-мягкий-шарик-из-eva-1184551836/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-5/wc500/6754987409.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">🐱 猫玩具</div>
@@ -292,9 +302,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>7.2%</b></div>
       <div><span>重</span><b>13g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span></div>
+    <div class="pl"><span class="p">采购 ¥2.0</span><span class="b">保本 410₽</span><span class="s">售卖 533₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/корзинка-для-хранения-violet-лофт-пластиковая-органайзер-в-ванную-и-на-кухню-д-4792994185/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-t/wc500/14054510657.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -305,9 +315,9 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>20.8%</b></div>
       <div><span>重</span><b>87g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 532₽</span><span class="s">售卖 674₽</span><span class="go">详情↗</span></div>
   </div>
-</div><div class="card">
+</a><a class="card" data-cat="收纳盒" href="https://www.ozon.ru/product/органайзер-для-хранения-вещей-носков-и-нижнего-белья-серый-30х15х11см-489118179/" target="_blank" rel="noopener">
   <div class="imgwrap"><img src="https://ir-20.ozonstatic.cn/s3/multimedia-1-6/wc500/7247239998.jpg" loading="lazy" referrerpolicy="no-referrer"></div>
   <div class="bd">
     <div class="tag">📦 收纳盒</div>
@@ -318,8 +328,13 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-botto
       <div><span>退货</span><b>9.5%</b></div>
       <div><span>重</span><b>156g</b></div>
     </div>
-    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 648₽</span><span class="s">售卖 807₽</span></div>
+    <div class="pl"><span class="p">采购 ¥6.73</span><span class="b">保本 648₽</span><span class="s">售卖 807₽</span><span class="go">详情↗</span></div>
   </div>
-</div></div>
-<div class="foot">图片来自 Ozon 前台（上品帮浮层同步抓取）；月销/动态/退货/重量=上品帮真实数据；采购价待核源类目上架前需 fetch_1688_mtop 精核。生成 2026-12-28。</div>
+</a></div>
+<div class="foot">图来自 Ozon 前台；月销/动态/退货/重量=上品帮真实数据；点卡片跳 Ozon 商品页看整套详情图；厨房工具采购价待核源。生成 2026-12-28。</div>
+<script>
+const chips=[...document.querySelectorAll('.chip')], cards=[...document.querySelectorAll('.card')];
+chips.forEach(ch=>ch.onclick=()=>{chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');
+  const c=ch.dataset.cat; cards.forEach(cd=>{cd.style.display=(c==='全部'||cd.dataset.cat===c)?'':'none';});});
+</script>
 </body></html>
