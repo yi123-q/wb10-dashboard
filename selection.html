@@ -11,19 +11,31 @@ button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cfdedd
 @media(max-width:760px){.wrap{align-items:flex-start;flex-direction:column;height:auto;gap:8px;padding:12px 14px 8px}nav{width:100%;gap:2px}nav a{font-size:14px;padding:7px 10px;flex-shrink:0}.brand{font-size:15px}.brand b{font-size:18px}.brand svg{width:28px;height:28px}header .flag{display:flex;position:absolute;right:14px;top:13px}main{padding:0 13px 42px}.intro{margin:17px 0 13px;gap:4px}h1{font-size:23px}h2{font-size:17px}.intro .sub,.date{font-size:12px;text-align:left}.date br{display:block}.date span{margin-right:8px}.banner{margin-bottom:12px}.pipe .head{padding:15px 15px 0}.steps{grid-template-columns:1fr 1fr;gap:16px 0;padding:16px 0}.stage{padding:0 14px}.stage:nth-child(3){border:0}.stage strong{font-size:31px}.stage small,.pipefoot .sub{font-size:12px}.pipefoot{padding:13px 15px;gap:7px}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.metric{border-radius:13px;padding:12px 14px}.metric strong{font-size:24px}.metric:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.metric small{font-size:12px}.box{padding:15px;margin-top:12px}.catalog{gap:10px}.pool{grid-template-columns:repeat(2,minmax(0,1fr))}.body{padding:13px}.pool .body{padding:10px}.pool .tt{font-size:13px}.pool .flag,.pool small{font-size:11px}.facts b{font-size:13px}.pool .pic{aspect-ratio:1}.controls select{flex:1;min-width:110px}.controls input{flex-basis:100%}input,.body input,select{font-size:16px}.filters button{padding:8px 10px}.table{margin:12px 0 0}table,tbody{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;border-top:1px solid var(--line);padding:11px 0}td{border:0;padding:1px;text-align:left;white-space:normal;overflow-wrap:anywhere}td:first-child{grid-column:1/3;align-self:center}td:nth-child(2){grid-column:3/5}.track{width:65%}td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}td:last-child{grid-column:1/-1}td:last-child:before{content:'漏斗覆盖　';color:var(--muted);font-size:12px}.pipefoot .sub{display:block;margin-top:4px}.event .row{gap:5px}.event small{font-size:11px}.step span{margin-right:5px}.steps .stage small{display:block}.box .between{gap:7px}}
 @media(max-width:370px){.stage{padding:0 10px}.step{font-size:13px}.pool{grid-template-columns:1fr}.filters button{font-size:12px}.metrics .metric{padding:10px}.box{padding:12px}nav a{font-size:13px}}
 @media(max-width:550px){nav{justify-content:space-between;gap:0}nav a{padding:8px 6px;font-size:13px}nav small{display:none}header .flag{font-size:11px}.bar{gap:5px}.intro .sub{line-height:1.65}.wrap{height:auto}}@media(max-width:350px){nav a{padding:7px 3px;font-size:12px}}.pic img{background:#f8faf9}
+.queuePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lane{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:20px 24px;border-radius:var(--radius);background:#fff;font-weight:650}
+.lane strong{font-size:36px;line-height:1.18;letter-spacing:-1px}
+.lane small{font-weight:450;flex:1}.lane:first-child{background:#103f43;color:white;border-color:#103f43}
+.lane:first-child strong,.lane:first-child .more{color:#94f5dc}.lane:first-child small{color:#def3ed}
+.lane[aria-expanded=true]{box-shadow:0 0 0 2px #21a58c}
+.more{font-size:13px;color:var(--teal);margin-top:6px}.more::after{content:'展开明细 ↓'}.lane[aria-expanded=true] .more::after{content:'收起明细 ↑'}
+.groupList{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.groupList b{margin-left:8px;color:var(--teal)}
+.groupList [aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.breakdown p{margin-top:6px;line-height:1.7}#queueList,.pages{scroll-margin-top:108px}#queueList{margin-top:19px}
+.defs{line-height:1.7;margin-top:10px}.defs b{color:#24464a}
+@media(max-width:600px){.queuePair{gap:10px}.lane{padding:14px 11px}.lane strong{font-size:30px}.lane small{font-size:12px}.groupList{display:grid;grid-template-columns:1fr 1fr}.groupList button{padding:10px 6px;font-size:13px}.groupList b{margin-left:3px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0b524e"/><path d="M8 24V15M15 24V9M22 24v-6M29 24V12" stroke="#88e6ce" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>WB</b> 运营台</span></div><nav aria-label="页面导航"></nav><span class="flag muted">只读看板</span></div></header>
 <main id="app" aria-live="polite">正在加载看板…</main><dialog id="modal"></dialog><div class="toast" role="status"></div>
-<script type="application/json" id="meta">{"as_of": "2027-01-01 17:30:00", "pool_date": "2026-12-29", "size": 4232}</script>
+<script type="application/json" id="meta">{"as_of": "2027-01-01 17:38:34", "pool_date": "2026-12-29", "size": 4232}</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),D=JSON.parse($('#meta').textContent),app=$('#app'),dlg=$('#modal'),pool=!!D.pool_date,local=decodeURIComponent(location.pathname).endsWith('看板.html')||decodeURIComponent(location.pathname).endsWith('选品池.html'),base=local?'看板.html':'index.html',sel=local?'选品池.html':'selection.html';
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),num=v=>Number.isFinite(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—',stamp=v=>esc((v||'').replace('T',' ').slice(5,16));
 const tag=(s,c='')=>'<span class="flag '+c+'">'+esc(s)+'</span>',sum=(rows,k)=>rows.length&&rows.every(x=>Number.isFinite(x[k]))?rows.reduce((n,r)=>n+r[k],0):null;
-const paths={monitor:'十店总览',review:'人工审核',manual:'找货源',qc:'批次质检',pool:'选品池'};
+const paths={monitor:'十店总览',review:'处理队列',manual:'找货源',qc:'批次质检',pool:'选品池'};
 const link=k=>k==='pool'?sel:(pool?base:'')+'#'+k;
 const elements=(o)=>Object.entries(o||{}).map(([k,v])=>esc(k.replace('precheck_blocked','预检阻断'))+' '+num(v)).join(' · ');
-const intro=(title,msg)=>`<div class="intro between"><div><h1>${title}</h1><div class="sub">${msg}</div></div><div class="date sub"><span>页面生成 ${esc(D.as_of)}</span>${D.snap_as_of?'<br>快照文件 '+esc(D.snap_as_of):''} · 北京时间</div></div>`;
+const intro=(title,msg)=>`<div class="intro between"><div><h1>${title}</h1><div class="sub">${msg}</div></div><div class="date sub"><span>数据时间 ${esc(D.as_of)}</span>${D.snap_as_of?'<br>快照文件 '+esc(D.snap_as_of):''} · 北京时间</div></div>`;
 function overview(){
 const p=D.three_pipeline,s=D.stores.slice().sort((a,b)=>(b.total??-1)-(a.total??-1)),n=s.length,all=sum(s,'total'),max=Math.max(1,...s.map(x=>x.total||0)),bad=s.filter(x=>!x.ok),f=s.filter(x=>Number.isFinite(x.open)),o=s.filter(x=>Number.isFinite(x.new_orders)),opened=sum(f,'open'),cart=sum(f,'cart'),cover=sum(f,'covered'),ratio=opened>0?(100*cart/opened).toFixed(2)+'%':'—',count=sum(s,'delta_new'),issues=D.rebuild_failures;
 const filter=(t,v,h)=>`<div class="metric"><div class="sub">${t}</div><strong>${num(v)}</strong><small>${h}</small></div>`;
@@ -33,9 +45,10 @@ return intro('十店总览','店铺表现与上品进度 · '+esc(p.day))+
 ((bad.length||count==null)?`<div class="warn banner"><b>数据提示</b>${partial?'漏斗覆盖 '+num(cover)+' / '+num(all)+' 张快照卡，未返回卡不计为零。':''}${o.length<n?'订单仅 '+o.length+' / '+n+' 店可读。':''}${count==null?'快照差分不全，新增数未确认。':''} <a href="#details" onclick="document.getElementById('details').open=true;return true">查看明细 ↓</a></div>`:'')+
 `<section class="pipe"><div class="between head"><h2>上品三链路</h2>${tag('运行进程 '+num(p.running))}</div>
 <div class="steps">${step('01','选品待进线',p.pool_pending,'池内 '+num(p.pool_total)+' 个 SKU') }${step('02','待核实货源',p.verify_1688,'已进线，尚无 1688 结论') }${step('03','符合上品条件',p.ready_to_list,p.ready_to_list?elements(p.ready_by_batch):'暂无通过完整交接的方案') }${step('今日','已建卡',p.today_listed,'成功 '+num(p.today_listed_raw)+' · 排除 '+num(p.today_excluded))}</div>
-<div class="pipefoot between"><span>需人工介入 <b>${num(p.stuck_manual)}</b>　<span class="sub">${elements(p.stuck_detail)}</span></span><a href="#review">审核队列 ${num(D.review_queue)} →</a></div></section>
+<div class="pipefoot between"><span>批次待核与拦截 <b>${num(p.stuck_manual)}</b><br><span class="sub">${elements(p.stuck_detail).replace('需人工','规则复核')} · 无需逐项处理</span></span><a href="#review">待你拍板 ${num(D.queues.personal)} · 查看处理队列 →</a></div></section>
 <div class="metrics">${filter('快照卡数',all,n+' 店快照合计') }${filter('较上次快照新增',count,count==null?'缺少可比记录':'按快照差分') }${filter('商品卡打开次数',opened,partial?'仅已返回卡':'所选时段累计') }${filter('加入购物车',cart,'加购率 '+ratio) }${filter('待处理订单',sum(o,'new_orders'),'读取成功 '+o.length+' / '+n+' 店') }</div>
 <div class="split"><section class="box"><div class="between"><h2>店铺表现</h2><small>漏斗统计期　${esc(D.period.start)} 至 ${esc(D.period.end)}</small></div>
+<p class="sub defs"><b>漏斗覆盖</b> = 拿到 WB 销售漏斗数据的快照卡数 / 该店快照卡总数，未返回不补零。<br><b>快照卡数</b> = 巡检快照在册卡数　<b>新增</b> = 较上次快照差分　<b>待处理</b> = WB 未处理新订单</p>
 <div class="table"><table><thead><tr><th>店铺</th><th>快照卡数</th><th>新增</th><th>打开</th><th>加购</th><th>待处理</th><th>漏斗覆盖</th></tr></thead><tbody>${s.map(x=>`<tr><td>${esc(x.name)}</td><td><div class="bar"><div class="track"><i style="width:${100*(x.total||0)/max}%"></i></div><b>${num(x.total)}</b></div></td>${['delta_new','open','cart','new_orders'].map((k,i)=>`<td data-label="${['新增','打开','加购','待处理订单'][i]}">${num(x[k])}</td>`).join('')}<td>${tag(num(x.covered)+' / '+num(x.total),x.ok?'':'warn')}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub legend">横条以卡数最多的店为基准。打开次数不等于曝光量，加购率按加购次数 ÷ 打开次数计算。缺失值显示为 —。</p>
 </section>
@@ -43,7 +56,7 @@ return intro('十店总览','店铺表现与上品进度 · '+esc(p.day))+
 <section class="box">
 <details id="details"><summary>数据完整性 · ${bad.length} 家店有缺项</summary><p class="sub">快照时间指文件生成时间。读取失败时可沿用旧卡，不能据此判断每店最后成功同步时间。漏斗只累计返回且身份匹配的卡。订单单独读取。</p><div class="issues">${bad.map(x=>`<div class="issue"><b>${esc(x.name)}</b><p>${esc(x.error)}</p></div>`).join('')}</div><p class="sub">返回卡下单金额合计　${num(sum(f,'sum'))} ₽</p></details>
 <details><summary>重建原始回执 · ${issues.length} 条非成功记录</summary><p class="sub">${elements(D.rebuild_status)}。覆盖重建 46 单张、批量及重建 11。仅展示首次流程回执，后续补验或恢复不覆盖原记录，不能据此判定当前在售状态。</p><div class="issues">${issues.map(x=>`<div class="issue"><b>${esc(x.store)} · ${esc(x.sku)}</b><p>${esc(x.batch)} · ${x.status==='partial'?'部分完成':'停在价格阶段'}</p></div>`).join('')}</div></details>
-<details><summary>统计口径与排除规则</summary><p>待进选品流水线　${elements(p.pool_pending_status)}</p><p>待核实来源　${elements(p.verify_by_batch)}</p><p>仓限制登记 ${num(p.registered_409)} 项，保护名单 ${num(p.protected_skus)} 个 SKU。分类可能重叠。</p>${Object.values(p.notes).map(x=>'<p class="sub">'+esc(x)+'</p>').join('')}<p class="sub">统计生成时间　${esc(p.as_of)}。审核队列累计保留过往问题，数量不等于当前待办。</p></details></section>`
+<details><summary>统计口径与排除规则</summary><p>待进选品流水线　${elements(p.pool_pending_status)}</p><p>待核实来源　${elements(p.verify_by_batch)}</p><p>仓限制登记 ${num(p.registered_409)} 项，保护名单 ${num(p.protected_skus)} 个 SKU。分类可能重叠。</p>${Object.values(p.notes).map(x=>'<p class="sub">'+esc(x)+'</p>').join('')}<p class="sub">统计生成时间　${esc(p.as_of)}。批次统计与累计系统记录范围不同，不相加。</p></details></section>`
 }
 const safe=u=>{try{let x=new URL(u);return x.protocol==='https:'?esc(x.href):''}catch{return ''}};
 const ext=(u,t)=>safe(u)?`<a href="${safe(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`:'';
@@ -71,7 +84,8 @@ function product(r,i){
  <div class="tt" title="${esc(r.title)}">${esc(r.title||r.sku)}</div><small>SKU ${esc(r.sku)} ${esc(r.store)}</small>`;
  let info=pool?`<div class="facts mt">${[['月销',num(r.sales)],['动态',r.dyn!=null?r.dyn+'%':'—'],['退货率',r.ret!=null?r.ret+'%':'—'],['来源重量',r.wt!=null?r.wt+' g':'—']].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div><div class="note">${esc(r.buy来源||'采购来源待核')}<br>${r.售卖价==null?'暂无价格记录':`历史采购 ¥${num(r.buy)}<br>保本 ${num(r.保本价)} ₽ · 售价 ${num(r.售卖价)} ₽`}</div>${r.问题?.length?'<small>'+esc([r.问题].flat().join(' · '))+'</small>':''}`:
  `<div class="note">${esc(r.reason||r.reason_cat)}<br><small>${esc((r.sources||[r.source]).join(' / '))} · 月销 ${num(r.sales)}</small></div>
- ${r.suggestion?'<small>'+esc(r.suggestion)+'</small>':''}
+ ${r.lane?tag(r.lane==='待你拍板'?r.lane:'系统 · '+r.lane):''}
+  ${r.suggestion?(r.lane&&r.lane!=='待你拍板'?'<details><summary>历史建议 · 仅供查阅</summary><small>'+esc(r.suggestion)+'</small></details>':'<small>'+esc(r.suggestion)+'</small>'):''}
  ${r.wrong_candidates?.length?`<details><summary>已排除候选</summary>${r.wrong_candidates.map(o=>'<p>'+ext(o.url,o.title||o.offerId)+'</p>').join('')}</details>`:''}
  <div class="row mt">${ext(r.ozon_url,'Ozon')+ext(r.wb_url,'WB')+ext(r.search_1688_url,'1688 搜索')+ext(r.buy_url,'候选链接')+ext('https://s.1688.com/selloffer/image_search.htm','以图搜款')}</div>
  <div class="row"><button data-a="hint">复制搜索词</button><button data-a="img">复制图片</button></div>
@@ -96,17 +110,56 @@ function draw(){
  $('#grid').innerHTML=filtered.slice(n*page,n*(page+1)).map(i=>product(rows[i],i)).join('')||'<p>没有匹配项，请调整筛选条件。</p>';
  document.querySelectorAll('.pages').forEach(el=>el.innerHTML=`<button data-page="-1" ${page===0?'disabled':''}>上一页</button><span>${page+1} / ${last+1}</span><button data-page="1" ${page===last?'disabled':''}>下一页</button>`);
 }
+function reviewSummary(){
+ const {personal,system,groups}=D.queues;
+ const card=(id,title,n,hint)=>`<button type="button" class="lane" data-lane="${id}" aria-controls="queueList" aria-expanded="false"><span>${title}</span><strong>${num(n)}</strong><small>${hint}</small><span class="more"></span></button>`;
+ return `<div class="queuePair">
+ ${card('personal','待你拍板',personal,personal?'自动尝试已用尽，需你决定下一步':'暂无需你处理')}
+ ${card('system','系统自动队列',system,'无需你处理 · 含历史记录')}</div>
+ <section class="box breakdown"><h2>系统自动队列明细</h2>
+ <p class="sub">按 SKU 去重，同一款只归一组。包含已处理、已拦截和可由程序复核的记录。数量不代表正在运行的任务。</p>
+ <div class="groupList">${Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<button data-lane="system" data-group="${esc(g)}">${esc(g)} <b>${num(n)}</b></button>`).join('')}</div>
+ <p class="sub">只有自动尝试仍无解、需要决定是否放弃或换品时，才列入「待你拍板」。</p></section>`
+}
+let reviewRows=[],lane='',group='';
+function showQueue(next,sub='',focus=true){
+ const box=$('#queueList');
+ const close=next===lane&&sub===group;
+ lane=close?'':next;group=close?'':sub;
+ document.querySelectorAll('.lane').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.lane===lane&&!group)));
+ document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+ box.hidden=!lane;box.innerHTML='';rows=[];
+ if(!lane)return;
+ rows=reviewRows.filter(r=>(lane==='personal')===(r.lane==='待你拍板')&&(!group||r.lane===group));
+ const title=lane==='personal'?'待你拍板':'系统自动队列';
+ box.innerHTML=`<div class="between mt"><h2>${title}${group?' · '+esc(group):''} <small id="total"></small></h2><button data-a="fold">收起明细 ↑</button></div>`;
+ if(rows.length)mountList(box,'review');
+ else box.insertAdjacentHTML('beforeend','<p class="box">'+(lane==='personal'?'暂无需你处理':'暂无记录')+'</p>');
+ if(focus&&rows.length)box.scrollIntoView({block:'start'})
+}
+function mountList(box,k){
+ mark='';page=0;
+ box.insertAdjacentHTML('beforeend',`<section class="box"><div class="controls"><input type="search" id="query" placeholder="搜索 SKU、标题、类目或店铺" aria-label="搜索">
+ ${options('cat','全部类目')}${pool?'':options('source','全部来源')+(k==='review'?options('reason_cat','全部原因'):'')}<button data-a="clear">重置筛选</button></div>
+ <div class="between"><div class="filters"></div>${pool?'':'<button class="primary" style="margin-top:12px" data-a="export">导出本机标记</button>'}</div></section>
+ <div class="pages flex"></div><div class="catalog ${pool?'pool':''}" id="grid"></div><div class="pages flex"></div>`);
+ buttons();apply()
+}
 async function catalog(k){
  app.innerHTML=intro(paths[k],'读取本页数据…');
  const list=await unpack(({review:'review_queue',manual:'manual163'})[k]||k);if(k!==panel)return;
- rows=list;loadMarks();mark='';page=0;
- const msg=pool?`选品池版本 ${esc(D.pool_date)} · 状态为池内记录，历史参考价不可用于上架。`:k==='manual'?'旧批找货源专项 · 与审核队列共用本机标记。':'按 SKU 去重的累计问题记录 · 包含历史已处理项，不代表当前待办。';
- app.innerHTML=intro(paths[k]+'　<span id="total" class="count"></span>',msg)+
- `<section class="box"><div class="controls"><input type="search" id="query" placeholder="搜索 SKU、标题、类目或店铺" aria-label="搜索">
- ${options('cat','全部类目')}${pool?'':options('source','全部来源')+(k==='review'?options('reason_cat','全部原因'):'')}<button data-a="clear">重置筛选</button></div>
- <div class="between"><div class="filters"></div>${pool?'':'<button class="primary" style="margin-top:12px" data-a="export">导出本机标记</button>'}</div></section>
- <div class="pages flex"></div><div class="catalog ${pool?'pool':''}" id="grid"></div><div class="pages flex"></div>`;
- buttons();apply()
+ loadMarks();lane='';group='';
+ if(k==='review'){
+   reviewRows=list;rows=[];
+   if(list.length!==D.queues.personal+D.queues.system||list.filter(x=>x.lane==='待你拍板').length!==D.queues.personal)throw Error('分组与明细不一致');
+   app.innerHTML=intro('处理队列','只需关注「待你拍板」，其他记录可按需查看。')+reviewSummary()+'<section id="queueList" hidden></section>';
+   if(D.queues.personal)showQueue('personal','',false);
+   return
+ }
+ rows=list;
+ const msg=pool?`选品池版本 ${esc(D.pool_date)} · 历史参考价不可用于上架。<br>「有问题」是池内记录，无需逐项处理。<a href="${link('review')}">查看处理队列 →</a>`:'旧批找货源专项 · 与处理队列共用本机标记，无需逐项处理。';
+ app.innerHTML=intro(paths[k]+'　<span id="total" class="count"></span>',msg);
+ mountList(app,k)
 }
 function quality(){
  rows=[];
@@ -137,6 +190,8 @@ app.onchange=e=>{if(e.target.tagName==='SELECT')apply()};
 app.onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;
  const {v,page:change,a}=b.dataset;
+ if(b.dataset.lane){showQueue(b.dataset.lane,b.dataset.group);return}
+ if(a==='fold'){showQueue(lane,group);$('.queuePair').scrollIntoView({block:'center'});return}
  if(v!==undefined){mark=v;buttons();apply();return}
  if(change){page+=Number(change);draw();app.querySelector('.pages').scrollIntoView();return}
  if(a==='clear'){mark='';$('#query').value='';app.querySelectorAll('select').forEach(x=>x.value='');buttons();apply();return}
@@ -160,7 +215,7 @@ async function route(){
  if(hash==='details'&&panel==='monitor')return;
  panel=pool?'pool':['manual','review','qc'].includes(hash)?hash:'monitor';
  if(dlg.open)dlg.close();
- $('nav').innerHTML=Object.entries(paths).map(([k,l])=>`<a class="${k===panel?'active':''}" href="${link(k)}">${l}${k==='review'&&D.review_queue?'<small>'+num(D.review_queue)+'</small>':''}</a>`).join('');
+ $('nav').innerHTML=Object.entries(paths).map(([k,l])=>`<a class="${k===panel?'active':''}" href="${link(k)}">${l}${k==='review'&&D.queues?.personal?'<small>待拍板 '+num(D.queues.personal)+'</small>':''}</a>`).join('');
  $('nav .active').scrollIntoView({inline:'nearest',block:'nearest'});
  scrollTo(0,0);
  try{
