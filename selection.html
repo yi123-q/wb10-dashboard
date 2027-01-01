@@ -1,15 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102f36"><title>选品池 · WB 运营台</title>
 <style>
-:root{--ink:#112f37;--muted:#556c75;--line:#dce6e6;--teal:#00796f;--ground:#f2f6f5;--sand:#fff2dc;--warm:#95450e;--tint:#def5ee;--radius:18px}
+:root{--ink:#172e40;--muted:#526779;--line:#dee6ec;--teal:#00776b;--ground:#f4f7fa;--sand:#fff3d9;--warm:#854408;--tint:#e1f5ef;--radius:16px;--elevation:0 2px 3px #162e4004,0 7px 18px #172e4006}
 *{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;color:var(--ink);background:var(--ground);font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.wrap,main{max-width:1296px;margin:auto;padding:0 32px}.wrap,.flex,.row,.between,nav,.controls{display:flex;align-items:center;gap:12px}.wrap{height:72px;gap:44px}.between{justify-content:space-between}.row,.controls,.between{flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:18px;white-space:nowrap;letter-spacing:-.5px}.brand svg{width:36px;height:36px}.brand b{font-size:21px}nav{gap:4px;overflow:auto;scrollbar-width:none}nav a{color:var(--muted);font-weight:600;white-space:nowrap;padding:9px 15px;border-radius:10px}nav a:hover,nav a.active{background:var(--tint);color:#00645a;text-decoration:none}nav small{margin-left:6px}header .flag{margin-left:auto;white-space:nowrap}
-main{padding-bottom:80px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}small,.sub,footer{font-size:13px;color:var(--muted)}.intro{margin:26px 0 19px}.intro .sub{font-size:14px}.date{text-align:right}.box,.metric,.tile{background:white;border:1px solid var(--line);border-radius:var(--radius)}.box{padding:20px 23px;margin-top:18px}.flag{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:8px;background:var(--tint);color:#036559}.warn{background:var(--sand);color:var(--warm)}.muted{background:#edf2f5;color:#48616d}.banner{padding:12px 15px;border:1px solid #f4d5a9;border-radius:12px;margin-bottom:17px;font-size:13px}.banner b{margin-right:8px}.banner a{color:inherit;text-decoration:underline}
-.pipe{border-radius:20px;background:linear-gradient(112deg,#10363f 0%,#11444b 60%,#0b5556);color:white;overflow:hidden}.pipe .head{padding:19px 24px 0}.pipe .sub,.pipe small{color:#b5dad8}.pipe .flag{background:#ffffff17;color:#d0eeea}.steps{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0 22px}.stage{padding:0 24px;position:relative;min-width:0}.stage+.stage{border-left:1px solid #ffffff2b}.step{font-size:14px;font-weight:600}.step span{color:#8fe6d8;font-size:12px;margin-right:10px;letter-spacing:1px}.stage strong{font-size:40px;line-height:1.4;font-weight:650;letter-spacing:-1.5px;display:block}.stage:last-child strong{color:#82eed1}.stage small{display:block;line-height:1.6}.pipefoot{background:#00171e30;padding:13px 24px}.pipefoot a{color:#a4f6db;font-weight:650}.pipefoot b{color:#ffd399;font-size:17px}.pipe summary{color:#c9e8e3}.explain{padding:12px 0;color:#d9f1ec;font-size:13px}.metrics{display:grid;grid-template-columns:1.15fr .95fr 1fr 1fr 1fr;gap:13px;margin-top:17px}.metric{padding:17px 19px}.metric strong{font-size:29px;display:block;line-height:1.45;letter-spacing:-.7px}.metric .sub{font-weight:600}
-.split{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:16px}.table{overflow:auto;margin:14px -6px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:11px 8px;border-bottom:1px solid #eaf0ef}th{font-size:12px;color:var(--muted);background:#f6f9f9;font-weight:600}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f5fbf9}td:first-child{font-weight:600}tbody tr:last-child td{border:none}.bar{display:flex;gap:10px;align-items:center;justify-content:flex-end}.track{width:clamp(45px,6vw,98px);height:7px;background:#e9f2f1;overflow:hidden;border-radius:6px}.track i{display:block;background:#13a393;height:100%;border-radius:6px}.bar b{min-width:34px}.legend{padding-top:10px}.stream{max-height:504px;overflow:auto;padding-right:5px;margin-top:13px;scrollbar-width:thin}.event{padding:12px 0;border-top:1px solid var(--line)}.event p{overflow-wrap:anywhere;font-size:13px;color:var(--muted);margin-top:6px}.event small{font-size:12px}.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;padding:14px 0 4px}.issue{background:#f5f8f8;border-radius:10px;padding:12px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}details+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+main{padding-bottom:80px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.03em}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}small,.sub,footer{font-size:13px;color:var(--muted)}.intro{margin:26px 0 19px}.intro .sub{font-size:14px}.date{text-align:right}.box,.metric,.tile{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--elevation);min-width:0}.box{padding:20px 23px;margin-top:18px}.flag{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:7px;background:var(--tint);color:#036559;line-height:1.5;font-variant-numeric:tabular-nums}.flag.blocked{background:#ffebec;color:#a02a36}.body>.flag{align-self:flex-start}.warn{background:var(--sand);color:var(--warm)}.muted{background:#edf2f5;color:#48616d}.banner{padding:12px 15px;border:1px solid #f4d5a9;border-radius:12px;margin-bottom:17px;font-size:13px}.banner b{margin-right:8px}.banner a{color:inherit;text-decoration:underline}
+.metrics{display:grid;grid-template-columns:1.15fr .95fr 1fr 1fr 1fr;gap:13px;margin-top:17px}.metric{padding:17px 19px}.metric strong{font-size:29px;display:block;line-height:1.45;letter-spacing:-.7px}.metric .sub{font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:16px}.table{overflow:auto;margin:14px -6px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:11px 8px;border-bottom:1px solid #eaf0ef}th{font-size:12px;color:var(--muted);background:#f6f9f9;font-weight:600}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f5fbf9}td:first-child{font-weight:600}tbody tr:last-child td{border:none}.bar{display:flex;gap:10px;align-items:center;justify-content:flex-end}.track{width:clamp(45px,6vw,98px);height:7px;background:#e9f2f1;overflow:hidden;border-radius:6px}.track i{display:block;background:#168c82;height:100%;border-radius:6px}.bar b{min-width:34px}.legend{padding-top:10px}.stream{max-height:504px;overflow:auto;padding-right:5px;margin-top:13px;scrollbar-width:thin}.event{padding:12px 0;border-top:1px solid var(--line)}.event p{overflow-wrap:anywhere;font-size:13px;color:var(--muted);margin-top:6px}.event small{font-size:12px}.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;padding:14px 0 4px}.issue{background:#f5f8f8;border-radius:10px;padding:12px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}details+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cfdedd;background:white;border-radius:10px;padding:9px 12px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal)}button:disabled{cursor:default;opacity:.45}.primary,button.active{background:var(--teal);color:white!important;border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #19b59f;outline-offset:2px}.controls{gap:8px}.controls input{flex:1;min-width:185px}.controls select{max-width:min(100%,260px)}.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:16px}.pool{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.tile{overflow:hidden;display:flex;flex-direction:column;min-width:0}.pic{width:100%;aspect-ratio:1.35;background:#f8faf9;border:0;position:relative;border-radius:0;padding:0;overflow:hidden;display:grid;place-items:center}.pic img{object-fit:contain;width:100%;height:100%;position:absolute}.pic img:hover{transform:scale(1.03);transition:.25s}.pic span{position:absolute;bottom:9px;right:10px;background:#102f36cc;color:white;padding:3px 8px;border-radius:8px;font-size:12px}.body{padding:15px;overflow-wrap:anywhere;flex:1;display:flex;flex-direction:column;gap:9px}.tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:650;line-height:1.5;min-height:3em}.body .row{gap:8px;font-size:13px}.body input{width:100%;font-size:14px}.body button{padding:7px 9px;font-size:13px}.mt{margin-top:auto}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.filters button{font-size:13px}.pages{justify-content:center;padding:22px 0}.marked{border:2px solid #15947c}.note{background:#f5f8f8;color:var(--muted);border-radius:9px;padding:10px;font-size:13px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:5px}.facts b{display:block;font-size:15px}dialog{color:var(--ink);border:0;border-radius:18px;width:min(700px,94vw);max-height:92dvh;padding:20px}dialog::backdrop{background:#0a2636aa}dialog img{width:100%;max-height:58vh;object-fit:contain}dialog textarea{width:100%;height:45vh;margin:12px 0}dialog .between{margin-bottom:10px}dialog .between b{max-width:75%;overflow-wrap:anywhere}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#12363c;color:white;z-index:10;padding:12px 20px;border-radius:14px}.toast:empty{display:none}footer{margin:26px 0;text-align:center}.count{font-size:20px;font-weight:650;color:var(--teal)}.tiny{font-size:12px}
-@media(max-width:1040px){.split{display:block}.wrap,main{padding-left:19px;padding-right:19px}.wrap{gap:18px}header .flag{display:none}.metric{padding:14px}.stage{padding:0 15px}.stream{max-height:335px}}
-@media(max-width:760px){.wrap{align-items:flex-start;flex-direction:column;height:auto;gap:8px;padding:12px 14px 8px}nav{width:100%;gap:2px}nav a{font-size:14px;padding:7px 10px;flex-shrink:0}.brand{font-size:15px}.brand b{font-size:18px}.brand svg{width:28px;height:28px}header .flag{display:flex;position:absolute;right:14px;top:13px}main{padding:0 13px 42px}.intro{margin:17px 0 13px;gap:4px}h1{font-size:23px}h2{font-size:17px}.intro .sub,.date{font-size:12px;text-align:left}.date br{display:block}.date span{margin-right:8px}.banner{margin-bottom:12px}.pipe .head{padding:15px 15px 0}.steps{grid-template-columns:1fr 1fr;gap:16px 0;padding:16px 0}.stage{padding:0 14px}.stage:nth-child(3){border:0}.stage strong{font-size:31px}.stage small,.pipefoot .sub{font-size:12px}.pipefoot{padding:13px 15px;gap:7px}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.metric{border-radius:13px;padding:12px 14px}.metric strong{font-size:24px}.metric:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.metric small{font-size:12px}.box{padding:15px;margin-top:12px}.catalog{gap:10px}.pool{grid-template-columns:repeat(2,minmax(0,1fr))}.body{padding:13px}.pool .body{padding:10px}.pool .tt{font-size:13px}.pool .flag,.pool small{font-size:11px}.facts b{font-size:13px}.pool .pic{aspect-ratio:1}.controls select{flex:1;min-width:110px}.controls input{flex-basis:100%}input,.body input,select{font-size:16px}.filters button{padding:8px 10px}.table{margin:12px 0 0}table,tbody{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;border-top:1px solid var(--line);padding:11px 0}td{border:0;padding:1px;text-align:left;white-space:normal;overflow-wrap:anywhere}td:first-child{grid-column:1/3;align-self:center}td:nth-child(2){grid-column:3/5}.track{width:65%}td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}td:last-child{grid-column:1/-1}td:last-child:before{content:'漏斗覆盖　';color:var(--muted);font-size:12px}.pipefoot .sub{display:block;margin-top:4px}.event .row{gap:5px}.event small{font-size:11px}.step span{margin-right:5px}.steps .stage small{display:block}.box .between{gap:7px}}
-@media(max-width:370px){.stage{padding:0 10px}.step{font-size:13px}.pool{grid-template-columns:1fr}.filters button{font-size:12px}.metrics .metric{padding:10px}.box{padding:12px}nav a{font-size:13px}}
+@media(max-width:1040px){.split{display:block}.wrap,main{padding-left:19px;padding-right:19px}.wrap{gap:18px}header .flag{display:none}.metric{padding:14px}.stream{max-height:335px}}
+@media(max-width:760px){.wrap{align-items:flex-start;flex-direction:column;height:auto;gap:8px;padding:12px 14px 8px}nav{width:100%;gap:2px}nav a{font-size:14px;padding:7px 10px;flex-shrink:0}.brand{font-size:15px}.brand b{font-size:18px}.brand svg{width:28px;height:28px}header .flag{display:flex;position:absolute;right:14px;top:13px}main{padding:0 13px 42px}.intro{margin:17px 0 13px;gap:4px}h1{font-size:23px}h2{font-size:17px}.intro .sub,.date{font-size:12px;text-align:left}.date br{display:block}.date span{margin-right:8px}.banner{margin-bottom:12px}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.metric{border-radius:13px;padding:12px 14px}.metric strong{font-size:24px}.metric:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.metric small{font-size:12px}.box{padding:15px;margin-top:12px}.catalog{gap:10px}.pool{grid-template-columns:repeat(2,minmax(0,1fr))}.body{padding:13px}.pool .body{padding:10px}.pool .tt{font-size:13px}.pool .flag,.pool small{font-size:11px}.facts b{font-size:13px}.pool .pic{aspect-ratio:1}.controls select{flex:1;min-width:110px}.controls input{flex-basis:100%}input,.body input,select{font-size:16px}.filters button{padding:8px 10px}.table{margin:12px 0 0}table,tbody{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;border-top:1px solid var(--line);padding:11px 0}td{border:0;padding:1px;text-align:left;white-space:normal;overflow-wrap:anywhere}td:first-child{grid-column:1/3;align-self:center}td:nth-child(2){grid-column:3/5}.track{width:65%}td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}td:last-child{grid-column:1/-1}td:last-child:before{content:'漏斗覆盖　';color:var(--muted);font-size:12px}.event .row{gap:5px}.event small{font-size:11px}.box .between{gap:7px}}
+@media(max-width:370px){.pool{grid-template-columns:1fr}.filters button{font-size:12px}.metrics .metric{padding:10px}.box{padding:12px}nav a{font-size:13px}}
 @media(max-width:550px){nav{justify-content:space-between;gap:0}nav a{padding:8px 6px;font-size:13px}nav small{display:none}header .flag{font-size:11px}.bar{gap:5px}.intro .sub{line-height:1.65}.wrap{height:auto}}@media(max-width:350px){nav a{padding:7px 3px;font-size:12px}}.pic img{background:#f8faf9}
 .queuePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lane{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:20px 24px;border-radius:var(--radius);background:#fff;font-weight:650}
@@ -23,24 +23,78 @@ button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cfdedd
 .breakdown p{margin-top:6px;line-height:1.7}#queueList,.pages{scroll-margin-top:108px}#queueList{margin-top:19px}
 .defs{line-height:1.7;margin-top:10px}.defs b{color:#24464a}
 @media(max-width:600px){.queuePair{gap:10px}.lane{padding:14px 11px}.lane strong{font-size:30px}.lane small{font-size:12px}.groupList{display:grid;grid-template-columns:1fr 1fr}.groupList button{padding:10px 6px;font-size:13px}.groupList b{margin-left:3px}}
-.glanceTitle{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;margin:32px 0 18px}
-.glanceTitle h1{font-size:24px}.glanceTitle small{font-size:13px}
-.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px}
-.glance article{padding:25px 26px;border:1px solid var(--line);border-radius:20px;background:white;display:flex;flex-direction:column;gap:14px}
-.glance h2{font-size:17px;line-height:1.4;font-weight:600}.glance strong{font-size:clamp(50px,5.4vw,74px);line-height:1.04;color:#09695e;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.glance p,.how{font-size:14px;line-height:1.7;color:#516b71}
-.glance article:first-child{background:#103f43;border-color:#103f43;color:white}
-.glance article:first-child strong{color:#aff5e2}.glance article:first-child p{color:#d0e7e4}
-details.drawer,details.drawer+details.drawer{margin:0;padding:0;border:0;border-bottom:1px solid var(--line)}
-.drawer>summary{padding:17px 3px;color:#416369;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.drawer>summary::-webkit-details-marker{display:none}.drawer>summary::after{content:'＋';font-size:18px;line-height:1}.drawer[open]>summary::after{content:'−'}
-.drawer>summary:hover{color:#00645a}.drawer[open]{padding-bottom:16px!important}.how p+p{margin-top:8px}.drawer h2+ .sub{margin-top:5px}
-@media(max-width:880px){.glance{grid-template-columns:1fr;gap:10px;margin-bottom:8px}.glance article{padding:15px 19px;gap:5px;border-radius:16px}.glance strong{font-size:46px}.glance h2{font-size:16px}.glance p{font-size:13px;line-height:1.5}.glanceTitle{margin:17px 0 12px;justify-content:space-between}.glanceTitle h1{font-size:20px}.glanceTitle small{font-size:12px}.drawer>summary{padding:14px 3px;font-size:14px}}
-@media(max-width:380px){.glance strong{font-size:40px}.glance article{padding:12px 15px}.glanceTitle{gap:3px 10px}}
+/* Headline metrics and disclosures */
+.icon{width:18px;height:18px;display:inline-block;flex:none;vertical-align:middle}
+.glanceTitle{display:flex;align-items:center;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;margin:36px 0 20px}
+.glanceTitle h1{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.glanceTitle small{display:inline-flex;align-items:center;gap:7px;font-weight:450}
+.glanceTitle .icon{width:15px;height:15px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:24px}
+.glance article{position:relative;isolation:isolate;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px 26px 21px;overflow:hidden;box-shadow:var(--elevation)}
+.glance h2{display:flex;gap:11px;align-items:center;font-size:17px;font-weight:600;line-height:1.42;letter-spacing:0}
+.glance h2 .icon{width:36px;height:36px;padding:8px;background:#eaf3f5;color:#355a74;border-radius:11px}
+.glance article:last-child h2 .icon{color:var(--teal);background:var(--tint)}
+.amount{display:flex;align-items:baseline;gap:10px;margin:19px 0 20px}
+.amount strong{font:650 clamp(52px,4.6vw,66px)/1.06 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums lining-nums}
+.amount span{font-size:15px;color:var(--muted)}
+.glance article:last-child strong{color:var(--teal)}
+.glance p,.how{font-size:14px;color:var(--muted);line-height:1.65}
+.glance p{border-top:1px solid var(--line);padding-top:14px;text-wrap:pretty}
+.glance article:first-child{background:linear-gradient(112deg,#102f41 8%,#114858);border-color:#173e4b;color:white;box-shadow:0 6px 15px #10364514}
+.glance article:first-child:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(ellipse 63% 95% at 116% 88%,transparent 0 13px,#94e8d930 14px,transparent 15px 22px);mask-image:linear-gradient(100deg,transparent 46%,#000 120%);pointer-events:none}
+.glance article:first-child h2 .icon{background:#ffffff1b;color:#a3f2e1}
+.glance article:first-child .amount span,.glance article:first-child p{color:#d0e7ed;border-color:#ffffff2b}
+details.drawer,details.drawer+details.drawer{margin:0;padding:0;border:1px solid var(--line);background:#fff;border-radius:13px;box-shadow:0 2px 5px #19324503}
+details.drawer+details.drawer{margin-top:12px}
+.drawer>summary{padding:17px 22px;display:flex;align-items:center;gap:12px;list-style:none;color:#30475a;line-height:1.5;font-size:15px;font-weight:600;border-radius:12px}
+.drawer>summary .icon{color:#5f7788}
+.drawer>summary::-webkit-details-marker{display:none}
+.drawer>summary::after{content:'';width:8px;height:8px;margin:-4px 4px 0 auto;transform:rotate(45deg);border:solid #677e8b;border-width:0 1.6px 1.6px 0}
+.drawer[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.drawer>summary:hover{background:#f9fbfc;color:var(--teal)}
+.drawer[open]>summary{color:var(--teal);border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.how{padding:18px 22px 22px;max-width:100ch}.how b{color:var(--ink)}.how p+p{margin-top:10px}
+#products[open],#stores[open]{background:transparent;border-color:transparent;box-shadow:none}
+#products[open]>summary,#stores[open]>summary{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+#catalogBody{padding-top:20px}.drawer h2+.sub{margin-top:5px}
+@media(min-width:761px){
+ nav{align-self:stretch;gap:5px;overflow:visible}
+ nav a{height:100%;display:flex;align-items:center;justify-content:center;position:relative;border-radius:0;padding:0 14px}
+ nav a.active,nav a:hover{color:var(--teal);background:none}
+ nav a.active:after{content:'';position:absolute;inset:auto 12px -1px;background:var(--teal);height:3px;border-radius:3px 3px 0 0}
+ .table{margin:18px 0 0}th,td{padding:12px 10px}
+ th{color:#506378;background:#f1f5f9}th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+ td:first-child{max-width:152px;overflow-wrap:anywhere;white-space:normal}
+ .bar .track{width:clamp(48px,5.8vw,88px)}
+ .bar b{min-width:4ch}
+}
+@media(min-width:761px) and (max-width:1050px){nav a{padding:0 9px}.glance{gap:12px}.glance article{padding:20px 17px}.glance h2{font-size:15px;gap:7px}.glance h2 .icon{height:30px;width:30px;padding:6px}.glance p{font-size:13px}}
+@media(max-width:760px){
+ .glanceTitle{margin:21px 1px 15px}.glanceTitle h1{font-size:21px}.glanceTitle small{font-size:12px;gap:5px}
+ .glance{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:17px}
+ .glance article{padding:16px 18px 14px;border-radius:15px}
+ .glance h2{font-size:16px;gap:9px}.glance h2 .icon{height:30px;width:30px;padding:6px;border-radius:9px}
+ .amount{gap:7px;margin:7px 0 9px}.amount strong{font-size:43px}.amount span{font-size:13px}
+ .glance p{padding-top:8px;line-height:1.5;font-size:13px}
+ .drawer>summary{padding:14px 16px;gap:10px;font-size:14px}
+ .how{padding:15px}details.drawer+details.drawer{margin-top:9px}
+ nav{justify-content:space-between}nav a{font-weight:600}
+ .table tbody tr{row-gap:12px;padding:16px 0}.table tr:first-child{border-top:0}
+ .table td[data-label]{font-size:15px;font-weight:600}.table td[data-label]::before{font-size:12px;font-weight:400}
+ td:last-child{display:flex;align-items:center;gap:4px}.table .flag{font-size:12px}
+ .table .bar{gap:9px}.table .bar b{min-width:4ch}
+}
+@media(max-width:380px),(max-width:760px) and (max-height:730px){
+ .glanceTitle{margin:16px 0 12px}.glanceTitle h1{font-size:19px}
+ .glance article{padding:13px 15px 12px}.glance h2{font-size:15px}.glance h2 .icon{width:26px;height:26px;padding:5px}
+ .glance{gap:10px;margin-bottom:13px}.amount strong{font-size:38px}.amount{margin:5px 0 7px}.glance p{padding-top:6px}
+ .drawer>summary{padding:12px 14px}
+}
+@media(max-width:350px){.glanceTitle small{font-size:11px}.glanceTitle .icon{display:none}.glance p{font-size:12px}.glance article{padding:12px 13px}}
 </style></head><body>
-<header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0b524e"/><path d="M8 24V15M15 24V9M22 24v-6M29 24V12" stroke="#88e6ce" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>WB</b> 运营台</span></div><nav aria-label="页面导航"></nav><span class="flag muted">只读看板</span></div></header>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123c4b"/><path d="M8 24V15M15 24V9M22 24v-6M29 24V12" stroke="#88e6ce" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>WB</b> 运营台</span></div><nav aria-label="页面导航"></nav><span class="flag muted">只读看板</span></div></header>
 <main id="app" aria-live="polite">正在加载看板…</main><dialog id="modal"></dialog><div class="toast" role="status"></div>
-<script type="application/json" id="meta">{"as_of": "2027-01-01 17:44:09", "pool_date": "2026-12-29", "three_pipeline": {"as_of": "2027-01-01 17:44:04", "day": "2027-01-01", "running": 0, "errors": [], "notes": {"pool_pending": "选品池 SKU 减全部货源记录及 next 各批 items。", "verify_1688": "已进 next 各批但尚无货源结论的 SKU，和进程数分别统计。", "ready_to_list": "仅完成版，排除回执、回滚意图、需人工、409 和保护记录。并非生产授权。", "stuck_manual": "各批需人工、待看图及预检阻断的 SKU 并集，与累计审核队列不同。", "today_listed": "北京时间当日成功回执，按店铺和 SKU 去重，排除 409 和保护卡。优先完成时间，缺失用开始时间。"}, "pool_total": 4232, "pool_pending": 317, "pool_pending_status": {"待核": 68, "有问题": 48, "待上架": 201}, "verify_1688": 13, "verify_by_batch": {"aibuy_next": 13}, "today_listed": 456, "today_listed_raw": 1107, "today_excluded": 651, "today_listed_ts": "2027-01-01 17:44:04", "today_listed_basis": "北京时间当日成功回执，按店铺和 SKU 去重，排除 409 和保护卡。优先完成时间，缺失用开始时间。", "stuck_manual": 807, "stuck_detail": {"待看图确认": 198, "需人工": 573, "precheck_blocked": 36}, "registered_409": 8, "protected_skus": 920, "summary": {"total": 4232, "listed": 2684, "unlisted": 1548, "unchecked": 330, "checked": 1218, "ready": 0, "old_plans": 451, "outcomes": {"可上架货源方案": 451, "待看图确认": 194, "需人工": 573}, "pending_status": {"待核": 68, "待上架": 202, "有问题": 60}, "unmapped_cards": 481, "snapshot_at": "2027-01-01 17:14:47", "workers": 0}, "ready_to_list": 0, "ready_by_batch": {}, "batches_without_candidates": ["aibuy_next", "aibuy_next2", "aibuy_next3", "aibuy_next4", "aibuy_next5"]}, "size": 4232}</script>
+<script type="application/json" id="meta">{"as_of": "2027-01-01 17:48:04", "pool_date": "2026-12-29", "three_pipeline": {"as_of": "2027-01-01 17:48:00", "day": "2027-01-01", "running": 0, "errors": [], "notes": {"pool_pending": "选品池 SKU 减全部货源记录及 next 各批 items。", "verify_1688": "已进 next 各批但尚无货源结论的 SKU，和进程数分别统计。", "ready_to_list": "仅完成版，排除回执、回滚意图、需人工、409 和保护记录。并非生产授权。", "stuck_manual": "各批需人工、待看图及预检阻断的 SKU 并集，与累计审核队列不同。", "today_listed": "北京时间当日成功回执，按店铺和 SKU 去重，排除 409 和保护卡。优先完成时间，缺失用开始时间。"}, "pool_total": 4232, "pool_pending": 317, "pool_pending_status": {"待核": 68, "有问题": 48, "待上架": 201}, "verify_1688": 13, "verify_by_batch": {"aibuy_next": 13}, "today_listed": 456, "today_listed_raw": 1107, "today_excluded": 651, "today_listed_ts": "2027-01-01 17:48:00", "today_listed_basis": "北京时间当日成功回执，按店铺和 SKU 去重，排除 409 和保护卡。优先完成时间，缺失用开始时间。", "stuck_manual": 807, "stuck_detail": {"待看图确认": 198, "需人工": 573, "precheck_blocked": 36}, "registered_409": 8, "protected_skus": 920, "summary": {"total": 4232, "listed": 2684, "unlisted": 1548, "unchecked": 330, "checked": 1218, "ready": 0, "old_plans": 451, "outcomes": {"可上架货源方案": 451, "待看图确认": 194, "需人工": 573}, "pending_status": {"待上架": 202, "待核": 68, "有问题": 60}, "unmapped_cards": 481, "snapshot_at": "2027-01-01 17:14:47", "workers": 0}, "ready_to_list": 0, "ready_by_batch": {}, "batches_without_candidates": ["aibuy_next", "aibuy_next2", "aibuy_next3", "aibuy_next4", "aibuy_next5"]}, "size": 4232}</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),D=JSON.parse($('#meta').textContent),app=$('#app'),dlg=$('#modal'),pool=!!D.pool_date,local=decodeURIComponent(location.pathname).endsWith('看板.html')||decodeURIComponent(location.pathname).endsWith('选品池.html'),base=local?'看板.html':'index.html',sel=local?'选品池.html':'selection.html';
@@ -50,17 +104,29 @@ const paths={monitor:'十店总览',review:'处理队列',manual:'找货源',qc:
 const link=k=>k==='pool'?sel:(pool?base:'')+'#'+k;
 const elements=(o)=>Object.entries(o||{}).map(([k,v])=>esc(k.replace('precheck_blocked','预检阻断'))+' '+num(v)).join(' · ');
 const intro=(title,msg)=>`<div class="intro between"><div><h1>${title}</h1><div class="sub">${msg}</div></div><div class="date sub"><span>数据时间 ${esc(D.as_of)}</span>${D.snap_as_of?'<br>快照文件 '+esc(D.snap_as_of):''} · 北京时间</div></div>`;
+function icon(name){
+ const paths={
+   pool:'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',
+   verify:'M16.7 16.7 21 21 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0 M7.5 10.5l2.2 2.2 4-4.4',
+   ready:'M5 6h14l2 4H3z M5 10v10h14V10 M9 15l2 2 4-4 M7 3h10',
+   time:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3.5 2',
+   info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 16v-5 M12 7.7v.2',
+   stores:'M4 3v17h17 M9 15v-4 M14 15V6 M19 15V9',
+   products:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z'
+ };
+ return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+}
 function glance(){
  const p=D.three_pipeline,x=p.summary;
- const card=(name,n,hint)=>`<article><h2>${name}</h2><strong>${num(n)}</strong><p>${hint}</p></article>`;
- const workers=x.workers==null?'运行情况未知':x.workers===0?'在跑 0 个核实进程':'在跑 '+num(x.workers)+' 个核实进程';
- return `<div class="glanceTitle"><h1>${pool?'选品池':'十店总览'}</h1><small>按 ${esc(x.snapshot_at.slice(0,16))} 快照统计</small></div>
+ const card=(symbol,name,n,hint)=>`<article><h2>${icon(symbol)}${name}</h2><div class="amount"><strong>${num(n)}</strong><span>款</span></div><p>${hint}</p></article>`;
+ const workers=x.workers==null?'运行情况未知':'核实进程 '+num(x.workers)+' 个';
+ return `<div class="glanceTitle"><h1>${pool?'选品池':'十店总览'}</h1><small>${icon('time')}快照 ${esc(x.snapshot_at.slice(0,16))}</small></div>
  <section class="glance" aria-label="上品进度">
- ${card('选品池未上架',x.unlisted,'池里共 '+num(x.total)+' 款，已扣除上架的 '+num(x.listed)+' 款。')}
- ${card('1688 正在核实或还没核实',x.unchecked,workers+' · 已有核实结果 '+num(x.checked)+' 款')}
- ${card('符合上品条件还没上架',x.ready,x.old_plans?'旧方案有 '+num(x.old_plans)+' 款没通过新要求，需重新核实并出方案，暂不计入。':'只算符合最新要求、尚未上架的商品。')}
+ ${card('pool','选品池未上架',x.unlisted,'共 '+num(x.total)+' 款，已扣除上架的 '+num(x.listed)+' 款')}
+ ${card('verify','1688 核实中或待核实',x.unchecked,workers+'　·　已有结果 '+num(x.checked)+' 款')}
+ ${card('ready','符合条件待上架',x.ready,x.old_plans?num(x.old_plans)+' 款旧方案需按新要求重核，暂不计入':'仅含符合最新要求的未上架商品')}
  </section>
- <details class="drawer"><summary>这三个数怎么算？</summary><div class="how">
+ <details class="drawer"><summary>${icon('info')}这三个数怎么算？</summary><div class="how">
  <p><b>未上架</b>　按十店快照的货号查主映射和 R2 映射。同款多卡只扣一次。快照中 ${num(x.unmapped_cards)} 张卡没有对应货号映射，未扣除。快照在册不保证此刻有库存。</p>
  <p><b>1688 核实</b>　只看未上架的 ${num(x.unlisted)} 款。还没出结果的有 ${num(x.unchecked)} 款，含核实中的商品。${elements(x.pending_status)}。在跑数按核实程序进程统计。</p>
  <p>已有结果的 ${num(x.checked)} 款包括 ${elements(x.outcomes).replace('可上架货源方案','有货源方案').replace('需人工','需复核')}。有核实结果不代表已通过上品要求。</p>
@@ -68,7 +134,7 @@ function glance(){
  <p>进度统计于 ${esc(p.as_of)}，快照时间 ${esc(x.snapshot_at)}（北京时间）。</p></div></details>`
 }
 function poolHome(){
- app.innerHTML=glance()+`<details class="drawer" id="products"><summary>查看全部选品和筛选</summary><div id="catalogBody"></div></details>`;
+ app.innerHTML=glance()+`<details class="drawer" id="products"><summary>${icon('products')}全部选品与筛选</summary><div id="catalogBody"></div></details>`;
  const el=$('#products'),body=$('#catalogBody');
  el.ontoggle=async()=>{
   if(!el.open||body.hasChildNodes())return;
@@ -86,12 +152,12 @@ function overview(){
 const p=D.three_pipeline,s=D.stores.slice().sort((a,b)=>(b.total??-1)-(a.total??-1)),n=s.length,all=sum(s,'total'),max=Math.max(1,...s.map(x=>x.total||0)),bad=s.filter(x=>!x.ok),f=s.filter(x=>Number.isFinite(x.open)),o=s.filter(x=>Number.isFinite(x.new_orders)),opened=sum(f,'open'),cart=sum(f,'cart'),cover=sum(f,'covered'),ratio=opened>0?(100*cart/opened).toFixed(2)+'%':'—',count=sum(s,'delta_new'),issues=D.rebuild_failures;
 const filter=(t,v,h)=>`<div class="metric"><div class="sub">${t}</div><strong>${num(v)}</strong><small>${h}</small></div>`;
 const partial=cover!==all||!f.length;
-return glance()+`<details class="drawer" id="stores"><summary>查看十店表现和上品明细</summary><p class="sub legend">店铺数据时间 ${esc(D.as_of)} · 北京时间</p>`+
+return glance()+`<details class="drawer" id="stores"><summary>${icon('stores')}十店表现与上品明细</summary><p class="sub legend">店铺数据时间 ${esc(D.as_of)} · 北京时间</p>`+
 ((bad.length||count==null)?`<div class="warn banner"><b>数据提示</b>${partial?'漏斗覆盖 '+num(cover)+' / '+num(all)+' 张快照卡，未返回卡不计为零。':''}${o.length<n?'订单仅 '+o.length+' / '+n+' 店可读。':''}${count==null?'快照差分不全，新增数未确认。':''} <a href="#details" onclick="document.getElementById('details').open=true;return true">查看明细 ↓</a></div>`:'')+
 `<div class="metrics">${filter('快照卡数',all,n+' 店快照合计') }${filter('较上次快照新增',count,count==null?'缺少可比记录':'按快照差分') }${filter('商品卡打开次数',opened,partial?'仅已返回卡':'所选时段累计') }${filter('加入购物车',cart,'加购率 '+ratio) }${filter('待处理订单',sum(o,'new_orders'),'读取成功 '+o.length+' / '+n+' 店') }</div>
 <div class="split"><section class="box"><div class="between"><h2>店铺表现</h2><small>漏斗统计期　${esc(D.period.start)} 至 ${esc(D.period.end)}</small></div>
 <p class="sub defs"><b>漏斗覆盖</b> = 拿到 WB 销售漏斗数据的快照卡数 / 该店快照卡总数，未返回不补零。<br><b>快照卡数</b> = 巡检快照在册卡数　<b>新增</b> = 较上次快照差分　<b>待处理</b> = WB 未处理新订单</p>
-<div class="table"><table><thead><tr><th>店铺</th><th>快照卡数</th><th>新增</th><th>打开</th><th>加购</th><th>待处理</th><th>漏斗覆盖</th></tr></thead><tbody>${s.map(x=>`<tr><td>${esc(x.name)}</td><td><div class="bar"><div class="track"><i style="width:${100*(x.total||0)/max}%"></i></div><b>${num(x.total)}</b></div></td>${['delta_new','open','cart','new_orders'].map((k,i)=>`<td data-label="${['新增','打开','加购','待处理订单'][i]}">${num(x[k])}</td>`).join('')}<td>${tag(num(x.covered)+' / '+num(x.total),x.ok?'':'warn')}</td></tr>`).join('')}</tbody></table></div>
+<div class="table"><table><thead><tr><th>店铺</th><th>快照卡数</th><th>新增</th><th>打开</th><th>加购</th><th>待处理</th><th>漏斗覆盖</th></tr></thead><tbody>${s.map(x=>`<tr><td>${esc(x.name)}</td><td><div class="bar"><div class="track"><i style="width:${100*(x.total||0)/max}%"></i></div><b>${num(x.total)}</b></div></td>${['delta_new','open','cart','new_orders'].map((k,i)=>`<td data-label="${['新增','打开','加购','待处理订单'][i]}">${num(x[k])}</td>`).join('')}<td>${tag(num(x.covered)+' / '+num(x.total),!Number.isFinite(x.covered)?'blocked':x.covered===x.total?'':'warn')}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub legend">横条以卡数最多的店为基准。打开次数不等于曝光量，加购率按加购次数 ÷ 打开次数计算。缺失值显示为 —。</p>
 </section>
 <section class="box"><div class="between"><h2>动作流水</h2>${tag('最近 '+D.flow.length+' 条','muted')}</div><div class="stream">${D.flow.map(x=>`<div class="event"><div class="between"><div class="row">${tag(x.action,x.action==='下架'?'warn':x.action==='改动'?'muted':'')}<b>${esc(x.store)}</b></div><small>${stamp(x.time)}</small></div><p>${esc(x.detail)}</p></div>`).join('')||'暂无记录'}</div></section></div>
@@ -122,11 +188,11 @@ function image(r,i){
 }
 function product(r,i){
  const m=marks[r.sku]||{},st=m.status;
- let header=`<div class="between"><small>${esc(r.cat||'未分类')}</small>${tag(pool?(r.status||'未标状态'):(st==='ok'?'有货源':st==='no'?'不做':'未标记'),pool?r.status==='已上架'?'':r.status==='有问题'?'warn':'muted':st==='ok'?'':st==='no'?'warn':'muted')}</div>
+ let header=`<div class="between"><small>${esc(r.cat||'未分类')}</small>${tag(pool?(r.status||'未标状态'):(st==='ok'?'有货源':st==='no'?'不做':'未标记'),pool?r.status==='已上架'?'':['有问题','待核'].includes(r.status)?'warn':'muted':st==='ok'?'':st==='no'?'blocked':'muted')}</div>
  <div class="tt" title="${esc(r.title)}">${esc(r.title||r.sku)}</div><small>SKU ${esc(r.sku)} ${esc(r.store)}</small>`;
  let info=pool?`<div class="facts mt">${[['月销',num(r.sales)],['动态',r.dyn!=null?r.dyn+'%':'—'],['退货率',r.ret!=null?r.ret+'%':'—'],['来源重量',r.wt!=null?r.wt+' g':'—']].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div><div class="note">${esc(r.buy来源||'采购来源待核')}<br>${r.售卖价==null?'暂无价格记录':`历史采购 ¥${num(r.buy)}<br>保本 ${num(r.保本价)} ₽ · 售价 ${num(r.售卖价)} ₽`}</div>${r.问题?.length?'<small>'+esc([r.问题].flat().join(' · '))+'</small>':''}`:
  `<div class="note">${esc(r.reason||r.reason_cat)}<br><small>${esc((r.sources||[r.source]).join(' / '))} · 月销 ${num(r.sales)}</small></div>
- ${r.lane?tag(r.lane==='待你拍板'?r.lane:'系统 · '+r.lane):''}
+ ${r.lane?tag(r.lane==='待你拍板'?r.lane:'系统 · '+r.lane,r.lane==='规则拦截'?'blocked':r.lane==='待你拍板'?'warn':'muted'):''}
   ${r.suggestion?(r.lane&&r.lane!=='待你拍板'?'<details><summary>历史建议 · 仅供查阅</summary><small>'+esc(r.suggestion)+'</small></details>':'<small>'+esc(r.suggestion)+'</small>'):''}
  ${r.wrong_candidates?.length?`<details><summary>已排除候选</summary>${r.wrong_candidates.map(o=>'<p>'+ext(o.url,o.title||o.offerId)+'</p>').join('')}</details>`:''}
  <div class="row mt">${ext(r.ozon_url,'Ozon')+ext(r.wb_url,'WB')+ext(r.search_1688_url,'1688 搜索')+ext(r.buy_url,'候选链接')+ext('https://s.1688.com/selloffer/image_search.htm','以图搜款')}</div>
@@ -206,7 +272,7 @@ async function catalog(k){
 function quality(){
  rows=[];
  return intro('批次质检','按本地质检记录展示，测试批次不计入今日建卡。')+D.qc.map(b=>`<section class="box"><div class="between"><h2>${esc(b.batchId)}</h2><small>${esc(b.time)} · ${esc(({pending:'待审',approved:'通过',rejected:'退回'})[b.status]||b.status)}</small></div>
- <div class="catalog">${b.cards.map(c=>{let i=rows.push({title:c.name,sku:c.vendorCode,imgs:c.images?.length?c.images:[c.mainImage]})-1;return `<article class="tile">${image(rows[i],i)}<div class="body"><h3>${esc(c.name)}</h3><div>${tag(({green:'通过',red:'拦截',yellow:'复核'})[c.light]||'待核',c.light==='green'?'':'warn')} ${esc(c.vendorCode)}</div>${Object.entries(c.fields||{}).map(([k,v])=>esc(k)+'　'+esc(v)).join('<br>')}<p>${esc((c.issues||[]).join(' · '))}</p></div></article>`}).join('')}</div></section>`).join('')
+ <div class="catalog">${b.cards.map(c=>{let i=rows.push({title:c.name,sku:c.vendorCode,imgs:c.images?.length?c.images:[c.mainImage]})-1;return `<article class="tile">${image(rows[i],i)}<div class="body"><h3>${esc(c.name)}</h3><div>${tag(({green:'通过',red:'拦截',yellow:'复核'})[c.light]||'待核',c.light==='green'?'':c.light==='red'?'blocked':'warn')} ${esc(c.vendorCode)}</div>${Object.entries(c.fields||{}).map(([k,v])=>esc(k)+'　'+esc(v)).join('<br>')}<p>${esc((c.issues||[]).join(' · '))}</p></div></article>`}).join('')}</div></section>`).join('')
 }
 function modal(title,body){
  dlg.innerHTML=`<div class="between"><b>${esc(title)}</b><button onclick="dlg.close()">关闭 ×</button></div>`+body;
@@ -257,7 +323,7 @@ async function route(){
  if(hash==='details'&&panel==='monitor'&&$('#details')){$('#stores').open=true;$('#details').open=true;$('#details').scrollIntoView();return}
  panel=pool?'pool':['manual','review','qc'].includes(hash)?hash:'monitor';
  if(dlg.open)dlg.close();
- $('nav').innerHTML=Object.entries(paths).map(([k,l])=>`<a class="${k===panel?'active':''}" href="${link(k)}">${l}${k==='review'&&D.queues?.personal?'<small>待拍板 '+num(D.queues.personal)+'</small>':''}</a>`).join('');
+ $('nav').innerHTML=Object.entries(paths).map(([k,l])=>`<a class="${k===panel?'active':''}" ${k===panel?'aria-current="page"':''} href="${link(k)}">${l}${k==='review'&&D.queues?.personal?'<small>待拍板 '+num(D.queues.personal)+'</small>':''}</a>`).join('');
  $('nav .active').scrollIntoView({inline:'nearest',block:'nearest'});
  scrollTo(0,0);
  try{
