@@ -1,0 +1,631 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102f36"><title>采购单 · WB 运营台</title>
+<style>
+:root{--ink:#172e40;--muted:#526779;--line:#dee6ec;--teal:#00776b;--ground:#f4f7fa;--sand:#fff3d9;--warm:#854408;--tint:#e1f5ef;--red:#a02a36;--redbg:#ffebec;--radius:16px;--elevation:0 2px 3px #162e4004,0 7px 18px #172e4006}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--ground);font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.wrap,main{max-width:1160px;margin:auto;padding:0 20px}
+.wrap{height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:17px;white-space:nowrap}
+.brand svg{width:32px;height:32px}.brand b{font-size:19px}
+nav{display:flex;gap:2px;overflow:auto;scrollbar-width:none}
+nav a{color:var(--muted);font-weight:600;white-space:nowrap;padding:8px 12px;border-radius:9px;font-size:14px}
+nav a:hover,nav a.active{background:var(--tint);color:#00645a;text-decoration:none}
+.flag{margin-left:auto;font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:#edf2f5;color:#48616d;white-space:nowrap}
+main{padding:18px 20px 70px}
+h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.03em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:14px}
+small,.sub{font-size:13px;color:var(--muted)}
+.intro{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 14px}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--elevation)}
+.stat b{display:block;font-size:22px;line-height:1.4}.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.stat.red b{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}.chip.red{border-color:#f1c4c9;background:#fff6f7}.chip.red .dot{background:var(--red)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--elevation);margin-top:16px;overflow:hidden}
+.card-head{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:16px}
+.mainimg{width:170px;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#f4f7fa}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--tint);color:#036559;white-space:nowrap}
+.tag.store{background:#eef4fb;color:#28537a}.tag.danger{background:var(--redbg);color:var(--red)}.tag.warn{background:var(--sand);color:var(--warm)}
+.ru-title{font-size:14px;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.zh-title{font-size:17px;font-weight:700;margin-top:4px;line-height:1.45}
+.zh-desc{font-size:13px;color:var(--muted);margin-top:4px}
+.warnings{padding:0 16px 4px}
+.warnbox{border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1px solid #f4d5a9;background:#fffaf0;color:#6b3a0a}
+.warnbox.danger{border-color:#f1b6bd;background:var(--redbg);color:#7d1f2a}
+.warnbox.info{border-color:var(--line);background:#f8fafc;color:var(--muted)}
+.warnbox b{display:block;font-size:14px}
+.warnbox span{display:block;font-size:13px;line-height:1.65;margin-top:2px}
+.sec{padding:12px 16px;border-top:1px solid var(--line)}
+.sec h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec h3 .num{font-size:12px;color:var(--muted);font-weight:600}
+.params{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.params .k,.params .v{padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.params .k{background:#f8fafc;font-weight:700;color:var(--muted)}
+.params .v .ru{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.params .v .zh{display:block;font-size:14px;overflow-wrap:anywhere}
+.params .k:nth-last-child(2),.params .v:last-child{border-bottom:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfe}
+.box h4{margin:0 0 8px;font-size:14px}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;font-size:13px}
+.kv .k{color:var(--muted);font-weight:600}.kv .v{overflow-wrap:anywhere}
+.buybtn{display:inline-block;margin:8px 0 4px;padding:9px 14px;background:var(--teal);color:#fff;border-radius:10px;font-weight:700;font-size:14px}
+.buybtn:hover{text-decoration:none;filter:brightness(1.05)}
+.ledger{margin-top:8px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;line-height:1.7}
+.ledger b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap}
+.orders-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;background:var(--tint);color:#036559;white-space:nowrap}
+.pill.wait{background:var(--sand);color:var(--warm)}
+details{border-top:1px solid var(--line);padding:10px 16px 14px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--teal)}
+details .inner{margin-top:10px;font-size:13px}
+.ruline{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ruline:last-child{border-bottom:0}
+.ruline .zh{color:var(--ink);display:block;margin-top:2px}
+.ru-muted{color:var(--muted);font-size:12px}
+.pending{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--sand);color:var(--warm);margin-left:4px}
+.gallery{display:flex;gap:8px;overflow:auto;margin-top:8px;padding-bottom:4px}
+.gallery img{width:84px;height:84px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex:0 0 auto}
+footer{max-width:1160px;margin:auto;padding:10px 20px 50px;font-size:12px;color:var(--muted);line-height:1.7}
+@media(max-width:760px){
+ .wrap{padding:0 12px;gap:10px}.wrap{height:56px}.brand span{display:none}
+ main{padding:12px 12px 60px}.overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card-head{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px}
+ .mainimg{width:96px;height:96px}.zh-title{font-size:15px}
+ .grid2{grid-template-columns:1fr}.params{grid-template-columns:84px minmax(0,1fr)}
+ .sec{padding:10px 12px}.warnings{padding:0 12px}
+}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123c4b"/><path d="M8 24V15M15 24V9M22 24v-6M29 24V12" stroke="#88e6ce" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>WB</b> 运营台</span></div><nav aria-label="页面导航"><a href="index.html">十店总览</a><a href="selection.html">选品池</a><a href="orders.html">订单明细</a><a class="active" href="purchase.html" aria-current="page">采购单</a></nav><span class="flag">只读</span></div></header>
+<main>
+<div class="intro">
+ <div><h1>采购单（中文对照）</h1><div class="sub">每单一张卡：WB 买家看到的内容 → 该买哪个 1688 规格 → 改卡/采购冲突红标 → 订单信息。手机可看，只读。</div></div>
+ <div class="sub" style="text-align:right">生成 2027-01-02 13:09:38<br>最新订单监控：订单监控-2027-01-02-122016.json（2027-01-02 12:20:16） · 卡片实时回读：2027-01-02 13:09:33 · 状态回读：2027-01-02 13:09:38</div>
+</div>
+<div class="overview">
+ <div class="stat"><b>10</b><span>当前待备货订单（单）</span></div>
+ <div class="stat"><b>6</b><span>涉及商品卡（张）</span></div>
+ <div class="stat red"><b>9</b><span>🔴 改卡/采购必看冲突（条）</span></div>
+ <div class="stat"><b>2027-01-02 13:09:38</b><span>订单状态只读回读时间</span></div>
+</div>
+
+<div class="chips"><a class="chip red" href="#g-1866087431"><span class="dot"></span>HomeNest · 17cm 不锈钢带盖碗（银色+灰透明盖） · ⚠ 冲突</a><a class="chip red" href="#g-5323125388"><span class="dot"></span>HomeHaven · 双色手柄扁梳（货源色号 8107 琥珀色） · ⚠ 冲突</a><a class="chip red" href="#g-5763210178"><span class="dot"></span>PureNest · 缝隙清洁伸缩拖把（整把）vs 货源仅替换布 1 块 · ⚠ 冲突</a><a class="chip red" href="#g-5799081554"><span class="dot"></span>CozyNest · 真空压缩收纳袋 40×60（手卷无气阀，单只） · ⚠ 冲突</a><a class="chip red" href="#g-1641442229"><span class="dot"></span>HomeHaven · 小圆汉碟 深蓝色（单只陶瓷小碟） · ⚠ 冲突</a><a class="chip red" href="#g-1435672260"><span class="dot"></span>Nestory · 方形绿色 12 孔育苗盒（单套） · ⚠ 冲突</a></div>
+
+<article class="card" id="g-1866087431">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/1.webp" alt="WB 主图 nmID 2758091557">
+    <div>
+      <div class="tags">
+        <span class="tag store">HomeNest</span>
+        <span class="tag">订单 1 单</span>
+        <span class="tag">nmID 2758091557</span>
+        <span class="tag">SKU 1866087431</span>
+        <span class="tag danger">🔴 冲突 1 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Боул из нержавеющей стали с крышкой, 5 л</div>
+      <div class="zh-title">不锈钢带盖碗/盆，5 升</div>
+      <div class="zh-desc">带盖不锈钢碗/盆，5 升。壁上有刻度，防滑底座。适合备料和储存食物。（R2 重建卡）</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜严禁按 5 升大盆采购：货源是 17cm 碗（91g）</b><span>现行卡标题/描述写「5 л」，旧 Ozon 参数也写容量 5000ml、直径 24cm、重 800g；但货源规格「17cm银+灰透盖&gt;不锈钢碗带盖」¥3.40、91g、17×17×7 cm，plan 与台账均为 17cm。按 5L 大盆买会买错规格/价格，请按 17cm 碗采购，并把卡片 5 л 改成实际容量。</span></div><div class="warnbox "><b>⚠ 注意｜R2 重建卡，台账挂旧 nmID</b><span>订单 6634060494 使用 R2 卡 nmID 2758091557 / vendorCode w1-HOME-1866087431-R2；采购台账记录 nmID 2739278101（同货源映射，sku 1866087431）。已做 R2 兼容对齐。</span></div><div class="warnbox info"><b>ℹ 提示｜描述卖点（刻度/防滑底座）货源页未确认</b><span>卡描述写「Мерная шкала на стенке, нескользящее основание」（壁刻度、防滑底座），1688 货源标题未提这些卖点，待核对实物。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">带盖不锈钢碗/盆（料理盆/搅拌碗）</span><span class="ru">原文/依据：Боул из нержавеющей стали с крышкой</span></div><div class="k">颜色</div><div class="v"><span class="zh">银色碗+灰透明盖（货源规格）；卡未写颜色，待确认</span><span class="ru">原文/依据：（卡未写颜色）</span></div><div class="k">规格</div><div class="v"><span class="zh">货源规格 17cm 银+灰透盖；卡写 5 升——容量/尺寸冲突</span><span class="ru">原文/依据：5 л; 17cm银+灰透盖&gt;不锈钢碗带盖</span></div><div class="k">数量</div><div class="v"><span class="zh">1 个（单只带盖碗）</span><span class="ru">原文/依据：Количество предметов в упаковке: 1</span></div><div class="k">件数</div><div class="v"><span class="zh">1 件（单只）</span><span class="ru">原文/依据：1</span></div><div class="k">尺寸</div><div class="v"><span class="zh">货源 17×17×7 cm；WB 包装 27×26×17 cm；旧 Ozon 240×240×140 mm（对应 5L 大盆，冲突）</span><span class="ru">原文/依据：WB dims 27×26×17 cm; Ozon 240×240×140 мм</span></div><div class="k">重量</div><div class="v"><span class="zh">货源 91 g；WB 毛重 91 g（一致）；旧 Ozon 写 800 g</span><span class="ru">原文/依据：WB weightBrutto 0.091 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">不锈钢（货源：不锈钢碗带盖）</span><span class="ru">原文/依据：нержавеющая сталь</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">带盖不锈钢料理碗（打蛋/备料/储存）；货源是 17cm 小碗，不是 5L 大盆。</span><span class="ru">原文/依据：для приготовления и хранения продуктов</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">韩式沙拉盆带盖不锈钢打蛋盆加厚盆带盖料理盆烘焙搅拌碗多用盆碗</div>
+          <div class="k">规格名</div><div class="v"><b>17cm银+灰透盖&gt;不锈钢碗带盖</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥3.4</b> / 件（台账 ¥3.4）</div>
+          <div class="k">重量/三边</div><div class="v">91 g · 三边 17×17×7 cm</div>
+          <div class="k">国内运费</div><div class="v">¥6（台账 ¥6）</div>
+          <div class="k">offerId</div><div class="v">1061173647037</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 1061173647037 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/1061173647037.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 1061173647037） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥3.4（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥6（1688货源方案运费字段）</div><div><b>台账重量：</b>91 g（1688 MTOP pieceWeightScale 2026-12-31 skuId=6108460700508）</div><div><b>台账规格：</b>17cm银+灰透盖&gt;不锈钢碗带盖</div><div><b>台账 vendor/nm：</b>w1-HOME-1866087431 / 2739278101</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 卡片 nmID 2758091557 与台账 nmID 2739278101 不同（R2 重建卡同货源映射，sku=1866087431）</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: 保持1；标题: 标题数量一致；标题要点按货源规格: 17cm银+灰透盖&gt;不锈钢碗带盖；规格名: 17cm银+灰透盖&gt;不锈钢碗带盖</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_all/card_update_plans/1866087431.json · 韩式沙拉盆带盖不锈钢打蛋盆加厚盆带盖料理盆烘焙搅拌碗多用盆碗</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">韩式沙拉盆带盖不锈钢打蛋盆加厚盆带盖料理盆烘焙搅拌碗多用盆碗</div>
+          <div class="k">应买规格</div><div class="v"><b>17cm 银+灰透盖 &gt; 不锈钢碗带盖</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 材质,配件:盖子；未标注: 品类,件数,尺寸,容量,颜色；数量一致(1)</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_all/ozon/1866087431.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>HomeNest</td><td><b>6634060494</b></td><td class="num">1 件</td><td class="num">674 ₽</td><td>2027-01-01 19:16:46</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 1 单</th><th></th><th class="num">1 件</th><th class="num">674 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27580/part2758091/2758091557/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Боул из нержавеющей стали с крышкой, 5 л<span class="zh">中译：不锈钢带盖碗/盆，5 升</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">带盖不锈钢碗/盆，5 升。壁上有刻度线，防滑底座。适合备料和储存食物。</span></div></div><div style="margin-top:8px"><b>characteristics（特征）</b><table><thead><tr><th>字段（俄/中）</th><th>值（俄/中）</th></tr></thead><tbody><tr><td>Количество предметов в упаковке<div class="sub">包装内件数</div></td><td>1<div class="sub">1</div></td></tr></tbody></table></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066811763860</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>27×26×17 cm；毛重 0.09 kg</div><div class="ru-muted">现行卡 updatedAt：2026-12-31T15:22:54.307777Z · nmID 2758091557 · vendorCode w1-HOME-1866087431-R2</div><div class="ruline"><b>Ozon 原始 h1：</b>Боул из нержавеющей стали с крышкой Pragma Sopdol, 5 л, Яндекс Фабрика<span class="zh">中译：不锈钢带盖碗/盆 Pragma Sopdol，5 升，Яндекс Фабрика（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+1866087431
+Тип
+Миска
+Цвет
+Серебристый
+Объем, мл
+5000 мл
+Диаметр, см
+24
+Вес товара, г
+800
+Дизайн
+Без рисунка
+Материал
+Металл, Нержавеющая сталь, Сталь
+Страна-изготовитель
+Китай
+Вид выпуска товара
+Фабричное производство
+Размеры, мм
+240х240х140
+Количество предметов
+1
+Гарантия
+1 год
+Особенности посуды: Можно мыть в посудомоечной машине, Разрешено для морозильной камеры, С крышкой
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<article class="card" id="g-5323125388">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/1.webp" alt="WB 主图 nmID 2739654120">
+    <div>
+      <div class="tags">
+        <span class="tag store">HomeHaven</span>
+        <span class="tag">订单 2 单</span>
+        <span class="tag">nmID 2739654120</span>
+        <span class="tag">SKU 5323125388</span>
+        <span class="tag danger">🔴 冲突 1 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Расческа для волос, гребень с ручкой для укладки широкий одн</div>
+      <div class="zh-title">发梳，带柄造型扁梳，宽齿单排（现行标题截断：одн…）</div>
+      <div class="zh-desc">发梳，带柄造型扁梳，宽齿单排 22.5×5 cm，Monte Vita。</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜款式/颜色待确认：卡是单排宽齿棕色，货源标题是双头梳/疏密齿琥珀色 8107</b><span>WB 描述「широкий однорядный 22,5x5 см」（单排宽齿），Ozon 原始参数颜色「Коричневый 棕色」；1688 货源标题「双色手柄扁梳琥珀色…双头梳/疏密齿」规格「琥珀色&gt;8107」。下单前对图确认款式是单排还是双头/疏密齿、颜色 8107 是否匹配，避免买错款/色。</span></div><div class="warnbox "><b>⚠ 注意｜现行卡 characteristics 为空、标题截断</b><span>cards/list 返回 characteristics=null；标题「…широкий одн」被截断，描述完整为 «…однорядный 22,5x5 см, Monte Vita»。</span></div><div class="warnbox "><b>⚠ 注意｜货源三边/重量缺失</b><span>货源 plan 的 dims_cm=null、weight_g=null；台账用估算重量 50 g（wt_estimated=true），三边待确认。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">发梳/扁梳（梳子类型：排梳）</span><span class="ru">原文/依据：Тип: Расческа / Вид расчески: Гребень</span></div><div class="k">颜色</div><div class="v"><span class="zh">卡写棕色；货源规格写琥珀色 8107——色号待核对</span><span class="ru">原文/依据：Цвет: Коричневый; Ozon Цвет: Коричневый</span></div><div class="k">规格</div><div class="v"><span class="zh">宽齿单排 22.5×5 cm；货源规格 8107（plan 未写尺寸/款式细节）</span><span class="ru">原文/依据：широкий однорядный 22,5x5 см</span></div><div class="k">数量</div><div class="v"><span class="zh">1 把（货源按单件）</span><span class="ru">原文/依据：Единиц в одном товаре: 1</span></div><div class="k">件数</div><div class="v"><span class="zh">1 件（货源未标件数，按单件）</span><span class="ru">原文/依据：1</span></div><div class="k">尺寸</div><div class="v"><span class="zh">卡写 22.5×5 cm；WB 包装 23×6×1 cm；货源三边未记录（待确认）</span><span class="ru">原文/依据：22,5x5 см; WB dims 23×6×1 cm</span></div><div class="k">重量</div><div class="v"><span class="zh">货源台账 50 g（估算，plan 未记录）；WB 毛重 29 g</span><span class="ru">原文/依据：WB weightBrutto 0.029 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">塑料（货源标题：塑料梳）；卡未填材质，待确认</span><span class="ru">原文/依据：（现行卡未填 characteristics）</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">美发造型/顺发扁梳，单把；注意核对“单排宽齿”与货源“双头/疏密齿”款式。</span><span class="ru">原文/依据：для укладки / Monte Vita</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">双色手柄扁梳琥珀色美发顺发梳理发店推剪发梳子塑料疏密齿双头梳</div>
+          <div class="k">规格名</div><div class="v"><b>琥珀色&gt;8107</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥1.1</b> / 件（台账 ¥1.1）</div>
+          <div class="k">重量/三边</div><div class="v">50 g · 三边 未记录（待确认）</div>
+          <div class="k">国内运费</div><div class="v">¥7（台账 ¥7）</div>
+          <div class="k">offerId</div><div class="v">679872484738</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 679872484738 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/679872484738.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 679872484738） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥1.1（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥7（1688货源方案运费字段）</div><div><b>台账重量：</b>50 g（estimated(材质+尺寸方法)，估算）</div><div><b>台账规格：</b>琥珀色&gt;8107</div><div><b>台账 vendor/nm：</b>w1-HOME-5323125388 / 2739654120</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 货源三边 dims_cm 缺失（待实测/待确认）</div><div>• 台账重量 50.0 g 为估算（estimated(材质+尺寸方法)）</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: 保持1；标题: 标题数量一致；标题要点按货源规格: 琥珀色&gt;8107；规格名: 琥珀色&gt;8107</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_all/card_update_plans/5323125388.json · 双色手柄扁梳琥珀色美发顺发梳理发店推剪发梳子塑料疏密齿双头梳</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">双色手柄扁梳琥珀色美发顺发梳理发店推剪发梳子塑料疏密齿双头梳</div>
+          <div class="k">应买规格</div><div class="v"><b>琥珀色 &gt; 8107</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 配件:手柄；未标注: 件数,尺寸,颜色,材质；数量一致(1)</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_all/ozon/5323125388.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>HomeHaven</td><td><b>6634391850</b></td><td class="num">1 件</td><td class="num">696 ₽</td><td>2027-01-01 20:46:06</td><td><span class="pill wait">new / waiting</span></td></tr><tr><td>HomeHaven</td><td><b>6634391852</b></td><td class="num">1 件</td><td class="num">696 ₽</td><td>2027-01-01 20:46:06</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 2 单</th><th></th><th class="num">2 件</th><th class="num">1,392 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27396/part2739654/2739654120/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Расческа для волос, гребень с ручкой для укладки широкий одн<span class="zh">中译：发梳，带柄造型扁梳，宽齿单排（现行标题截断：одн…）</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">发梳，带柄造型扁梳，宽齿单排 22.5×5 cm，Monte Vita。</span></div></div><div class="warnbox info" style="margin-top:8px"><b>characteristics：现行卡为空（null）</b><span>该卡没有填写特征参数，买家看不到参数表。</span></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066721737364</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>23×6×1 cm；毛重 0.03 kg</div><div class="ru-muted">现行卡 updatedAt：2026-12-30T22:30:11.327394Z · nmID 2739654120 · vendorCode w1-HOME-5323125388</div><div class="ruline"><b>Ozon 原始 h1：</b>Расческа для волос, гребень с ручкой для укладки широкий однорядный 22,5x5 см, Monte Vita<span class="zh">中译：发梳，带柄造型扁梳，宽齿单排 22.5×5 cm，Monte Vita（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+5323125388
+Тип
+Расческа
+Цвет
+Коричневый
+Вид расчески
+Гребень
+Единиц в одном товаре
+1
+Страна-изготовитель
+Китай
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<article class="card" id="g-5763210178">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/1.webp" alt="WB 主图 nmID 2761443568">
+    <div>
+      <div class="tags">
+        <span class="tag store">PureNest</span>
+        <span class="tag">订单 1 单</span>
+        <span class="tag">nmID 2761443568</span>
+        <span class="tag">SKU 5763210178</span>
+        <span class="tag danger">🔴 冲突 2 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Швабра для труднодоступных мест гибкая ультратонкая</div>
+      <div class="zh-title">缝隙清洁拖把，柔韧超薄</div>
+      <div class="zh-desc">缝隙清洁拖把，柔韧超薄。类型：拖把；手柄长：85 cm；工作头长：40 cm；工作头宽：8.5 cm；包装数量：1；特点：伸缩杆；拖布头数量：1；尺寸：1250 mm；用途：通用。</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜严重：货源是「替换布 1 块」¥0.45，不是整把拖把！</b><span>WB 卡卖的是整把伸缩拖把（Тип: Швабра，手柄 85cm、工作头 40×8.5cm、伸缩杆、含 1 个拖布头，售价 565₽）；但 1688 货源规格只选到「替换布1块」¥0.45（20g），只是替换布。严禁按替换布采购后当整把拖把发货！必须改为整把拖把的 1688 规格/货源，或下架止血。</span></div><div class="warnbox danger"><b>🔴 必看冲突｜重量 20g 也印证只是替换布</b><span>货源清单重量 20 g（一块布），而整把 1.25m 不锈钢拖把不可能 20 g；采购前务必核对 1688 规格名，不要点错 SKU。</span></div><div class="warnbox "><b>⚠ 注意｜货源三边缺失</b><span>货源 plan dims_cm=null，需按整把拖把规格重新核三边/重量/运费。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">拖把（整把伸缩拖把）</span><span class="ru">原文/依据：Тип: Швабра</span></div><div class="k">颜色</div><div class="v"><span class="zh">灰色（货源规格未写颜色，待确认）</span><span class="ru">原文/依据：Цвет: серый</span></div><div class="k">规格</div><div class="v"><span class="zh">伸缩杆拖把（手柄 85 cm、工作头 40×8.5 cm、总长 1250 mm）；货源规格「替换布1块」仅替换布——严重不符</span><span class="ru">原文/依据：Особенности: Телескопическая ручка / Размеры 1250 мм</span></div><div class="k">数量</div><div class="v"><span class="zh">1 套（含 1 个拖布头）；货源规格是替换布 1 块</span><span class="ru">原文/依据：Количество в упаковке, шт: 1 / Количество насадок: 1</span></div><div class="k">件数</div><div class="v"><span class="zh">1 件（整把拖把；不是 1 块布）</span><span class="ru">原文/依据：1</span></div><div class="k">尺寸</div><div class="v"><span class="zh">卡写总长 1250 mm、手柄 85 cm、工作头 40×8.5 cm；WB 包装 52×10×8 cm；货源三边未记录（待确认）</span><span class="ru">原文/依据：WB dims 52×10×8 cm; карта Размеры: 1250 мм</span></div><div class="k">重量</div><div class="v"><span class="zh">货源台账 20 g（对应一块布）；整把拖把应远重于此——重量也证明货源是替换布</span><span class="ru">原文/依据：WB weightBrutto 0.02 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">不锈钢、聚酯、聚丙烯</span><span class="ru">原文/依据：Нержавеющая сталь, Полиэстер, Полипропилен</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">清扫家具底部/缝隙灰尘的伸缩拖把（整把），但当前货源规格只是替换布。</span><span class="ru">原文/依据：для пыли и уборки под мебелью, универсальная</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">床底清扫灰尘沙发缝隙清洁拖床底除尘掸子家用伸缩加长清理拖把</div>
+          <div class="k">规格名</div><div class="v"><b>替换布1块</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥0.45</b> / 件（台账 ¥0.45）</div>
+          <div class="k">重量/三边</div><div class="v">20 g · 三边 未记录（待确认）</div>
+          <div class="k">国内运费</div><div class="v">¥1（台账 ¥1）</div>
+          <div class="k">offerId</div><div class="v">1087999087576</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 1087999087576 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/1087999087576.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 1087999087576） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥0.45（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥1（1688 MTOP freight postFeeValue 2026-12-31）</div><div><b>台账重量：</b>20 g（1688 MTOP pieceWeightScale 2026-12-31 skuId=6309414487008）</div><div><b>台账规格：</b>替换布1块</div><div><b>台账 vendor/nm：</b>w1-PURE-5763210178 / 2761443568</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 货源三边 dims_cm 缺失（待实测/待确认）</div><div>• 方案 nmID 为空，按台账/订单 nmID 2761443568 对齐</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: 保持1；标题: 标题数量一致；标题要点按货源规格: 替换布1块；规格名: 替换布1块</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_next4/card_update_plans/5763210178.json · 床底清扫灰尘沙发缝隙清洁拖床底除尘掸子家用伸缩加长清理拖把</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">床底清扫灰尘沙发缝隙清洁拖床底除尘掸子家用伸缩加长清理拖把</div>
+          <div class="k">应买规格</div><div class="v"><b>替换布 1 块（仅替换布，不是整把拖把）</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 颜色；未标注: 品类,件数,尺寸,材质；数量一致(1)</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_next4/ozon/5763210178.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>PureNest</td><td><b>6634874679</b></td><td class="num">1 件</td><td class="num">565 ₽</td><td>2027-01-01 23:02:09</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 1 单</th><th></th><th class="num">1 件</th><th class="num">565 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27614/part2761443/2761443568/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Швабра для труднодоступных мест гибкая ультратонкая<span class="zh">中译：缝隙清洁拖把，柔韧超薄</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">缝隙清洁拖把，柔韧超薄。类型：拖把；手柄长度：85 cm；工作头长度：40 cm；工作头宽度：8.5 cm；包装内数量：1；特点：伸缩杆；拖把替换头数量：1；尺寸：1250 mm；用途：通用。</span></div><div class="ruline">Тип: Швабра<span class="zh">中译：类型：拖把</span></div><div class="ruline">Длина ручки, см: 85<span class="zh">中译：手柄长度（厘米）：85</span></div><div class="ruline">Длина рабочей части, см: 40<span class="zh">中译：工作头长度（厘米）：40</span></div><div class="ruline">Ширина рабочей части, см: 8.5<span class="zh">中译：工作头宽度（厘米）：8.5</span></div><div class="ruline">Количество в упаковке, шт: 1<span class="zh">中译：包装内数量（个）：1</span></div><div class="ruline">Особенности инвентаря для уборки: Телескопическая ручка<span class="zh">中译：清洁工具特点：伸缩杆</span></div><div class="ruline">Количество насадок на швабру: 1<span class="zh">中译：拖把替换头数量：1</span></div><div class="ruline">Размеры, мм: 1250<span class="zh">中译：尺寸（毫米）：1250</span></div><div class="ruline">Назначение: универсальная<span class="zh">中译：用途：通用</span></div></div><div style="margin-top:8px"><b>characteristics（特征）</b><table><thead><tr><th>字段（俄/中）</th><th>值（俄/中）</th></tr></thead><tbody><tr><td>Материал изделия<div class="sub">材质</div></td><td>Нержавеющая сталь, Полиэстер, Полипропилен<div class="sub">不锈钢、聚酯、聚丙烯</div></td></tr><tr><td>Цвет<div class="sub">颜色</div></td><td>серый<div class="sub">灰色</div></td></tr></tbody></table></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066824735786</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>52×10×8 cm；毛重 0.02 kg</div><div class="ru-muted">现行卡 updatedAt：2027-01-01T06:07:02.100959Z · nmID 2761443568 · vendorCode w1-PURE-5763210178</div><div class="ruline"><b>Ozon 原始 h1：</b>Швабра для труднодоступных мест гибкая ультратонкая, телескопическая щетка для пыли и уборки под мебелью<span class="zh">中译：缝隙清洁拖把，柔韧超薄，伸缩除尘刷，清扫家具底部（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+5763210178
+Тип
+Швабра
+Длина ручки, см
+85
+Длина рабочей части, см
+40
+Ширина рабочей части, см
+8.5
+Количество в упаковке, шт
+1
+Особенности инвентаря для уборки
+Телескопическая ручка
+Количество насадок на швабру
+1
+Размеры, мм
+1250
+Назначение
+универсальная
+Материал
+Нержавеющая сталь, Полиэстер, Полипропилен
+Цвет
+Серый
+Страна-изготовитель
+Россия
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<article class="card" id="g-5799081554">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/1.webp" alt="WB 主图 nmID 2733479389">
+    <div>
+      <div class="tags">
+        <span class="tag store">CozyNest</span>
+        <span class="tag">订单 1 单</span>
+        <span class="tag">nmID 2733479389</span>
+        <span class="tag">SKU 5799081554</span>
+        <span class="tag danger">🔴 冲突 1 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Вакуумные пакеты для одежды, 1 шт</div>
+      <div class="zh-title">衣物真空压缩袋，1 个</div>
+      <div class="zh-desc">衣物真空压缩袋，1 个。</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜不要按 20 只装 / 带气阀带泵购买</b><span>货源规格「40*60手卷无气阀」¥1.05 是单只手卷无气阀袋；旧 Ozon 参数写「Единиц в одном товаре: 20」「с клапаном, с насосом」（带阀带泵）。现行卡标题/描述已改「1 шт」、特征 1，但采购务必确认是 40×60 手卷无气阀单只，不要买成带阀/带泵/20 只装。</span></div><div class="warnbox "><b>⚠ 注意｜WB 包装毛重 1.614 kg 与货源 37 g 严重不符</b><span>cards/list dimensions.weightBrutto=1.614 kg（包装 27×22×14 cm），货源实测 37 g / 22×17×1.5 cm。可能是物流包装/体积数据设置异常，发货前需核实。</span></div><div class="warnbox "><b>⚠ 注意｜描述过于简单（仅1行），无详细参数</b><span>现行卡 description 只有「Вакуумные пакеты для одежды, 1 шт」，没有尺寸/材质/是否带阀说明；买家无法区分 40×60 手卷无气阀款。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">真空压缩袋（衣物/被子）</span><span class="ru">原文/依据：Тип: Вакуумный пакет</span></div><div class="k">颜色</div><div class="v"><span class="zh">蓝色（货源标题：透明蓝）</span><span class="ru">原文/依据：Цвет: Синий</span></div><div class="k">规格</div><div class="v"><span class="zh">40×60 cm 手卷无气阀（无阀、无泵），单只</span><span class="ru">原文/依据：40*60手卷无气阀</span></div><div class="k">数量</div><div class="v"><span class="zh">1 个（单只）</span><span class="ru">原文/依据：1 шт / Количество предметов в упаковке: 1</span></div><div class="k">件数</div><div class="v"><span class="zh">1 件（货源未标件数，按单件 1；旧 Ozon 卡写 20 只装）</span><span class="ru">原文/依据：1</span></div><div class="k">尺寸</div><div class="v"><span class="zh">货源 40×60 cm（规格名）；货源包装三边 22×17×1.5 cm</span><span class="ru">原文/依据：WB dims 27×22×14 cm</span></div><div class="k">重量</div><div class="v"><span class="zh">货源 37 g；WB 毛重 1.614 kg（异常偏大，待核实）</span><span class="ru">原文/依据：WB weightBrutto 1.614 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">塑料、PET</span><span class="ru">原文/依据：Пластик, ПЭТ (Полиэтилентерефталат)</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">衣物/被子手卷压缩收纳袋，单只 40×60 cm，无气阀可用手卷排气。</span><span class="ru">原文/依据：для одежды, вакуумные пакеты</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">跨境加厚真空收纳压缩袋透明蓝家用衣物被子大容量防尘防潮包装袋</div>
+          <div class="k">规格名</div><div class="v"><b>40*60手卷无气阀</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥1.05</b> / 件（台账 ¥1.05）</div>
+          <div class="k">重量/三边</div><div class="v">37 g · 三边 22×17×1.5 cm</div>
+          <div class="k">国内运费</div><div class="v">¥3.5（台账 ¥3.5）</div>
+          <div class="k">offerId</div><div class="v">1087695732586</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 1087695732586 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/1087695732586.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 1087695732586） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥1.05（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥3.5（1688货源方案运费字段）</div><div><b>台账重量：</b>37 g（1688 MTOP pieceWeightScale 2026-12-31 skuId=6305409799429）</div><div><b>台账规格：</b>40*60手卷无气阀</div><div><b>台账 vendor/nm：</b>w1-COZY-5799081554 / 2733479389</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 货源方案与台账一致</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: Ozon卡20 -&gt; 货源规格未标件数按单件1（如货源实发多件需人工确认；按1改卡）；标题: 标题数量按货源写；标题要点按货源规格: 40*60手卷无气阀；规格名: 40*60手卷无气阀</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_all/card_update_plans/5799081554.json · 跨境加厚真空收纳压缩袋透明蓝家用衣物被子大容量防尘防潮包装袋</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">跨境加厚真空收纳压缩袋透明蓝家用衣物被子大容量防尘防潮包装袋</div>
+          <div class="k">应买规格</div><div class="v"><b>40*60 手卷无气阀（单只）</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 尺寸,颜色,材质；未标注: 件数,厚度；数量不一致: Ozon卡写20, 货源实际1 -&gt; 卡数量改1</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_all/ozon/5799081554.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>CozyNest</td><td><b>6635219852</b></td><td class="num">1 件</td><td class="num">590 ₽</td><td>2027-01-02 00:39:24</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 1 单</th><th></th><th class="num">1 件</th><th class="num">590 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27334/part2733479/2733479389/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Вакуумные пакеты для одежды, 1 шт<span class="zh">中译：衣物真空压缩袋，1 个</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">衣物真空压缩袋，1 个。</span></div></div><div style="margin-top:8px"><b>characteristics（特征）</b><table><thead><tr><th>字段（俄/中）</th><th>值（俄/中）</th></tr></thead><tbody><tr><td>Количество предметов в упаковке<div class="sub">包装内件数</div></td><td>1<div class="sub">1</div></td></tr></tbody></table></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066656719855</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>27×22×14 cm；毛重 1.61 kg</div><div class="ru-muted">现行卡 updatedAt：2026-12-30T22:50:33.306817Z · nmID 2733479389 · vendorCode w1-COZY-5799081554</div><div class="ruline"><b>Ozon 原始 h1：</b>Вакуумные пакеты для одежды, 20 шт<span class="zh">中译：衣物真空压缩袋，20 个（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+5799081554
+Тип
+Вакуумный пакет
+Единиц в одном товаре
+20
+Материал
+Пластик, ПЭТ (Полиэтилентерефталат)
+Вакуумный пакет в комплекте с
+с клапаном, с насосом
+Цвет
+Синий
+Страна-изготовитель
+Китай
+Вид выпуска товара
+Фабричное производство
+Гарантия
+Без гарантии
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<article class="card" id="g-1641442229">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/1.webp" alt="WB 主图 nmID 2761911795">
+    <div>
+      <div class="tags">
+        <span class="tag store">HomeHaven</span>
+        <span class="tag">订单 4 单</span>
+        <span class="tag">nmID 2761911795</span>
+        <span class="tag">SKU 1641442229</span>
+        <span class="tag danger">🔴 冲突 2 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Набор посуды столовой &quot; &quot; 1 предмет</div>
+      <div class="zh-title">餐桌餐具套装 &quot; &quot;，1 件（引号内品牌名为空）</div>
+      <div class="zh-desc">餐桌餐具套装 &quot; &quot;，1 件。类型：餐桌餐具套装；适用人数：4；件数：16；商品重量：9650 克；材质：炻瓷；颜色：深蓝色；产地：中国；生产方式：工厂制造；餐具类别：正餐套装。</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜严禁按 16 件套 / 4 人份采购或发货</b><span>WB 现行卡标题写「Набор посуды столовой &quot; &quot; 1 предмет」、特征「Количество предметов в упаковке: 1」，货源规格「小圆汉碟 深蓝色」¥2.20 是单只；但 description 仍写「Количество предметов: 16」「Количество персон: 4」「Вес товара, г: 9650」，且保留的旧图可能是 16 件套图。采购/发货只按单只小碟，不要买整套 16 件。</span></div><div class="warnbox "><b>⚠ 注意｜描述参数与现行标题/特征冲突（改卡未清干净）</b><span>标题与 characteristics 已改为 1 件，但 description 的 4 人份、16 件、9650 克、330×309×318 mm 仍是旧 16 件套数据。需改描述并核对主图是否仍展示整套。</span></div><div class="warnbox "><b>⚠ 注意｜标题引号内品牌名为空</b><span>现行标题为 Набор посуды столовой &quot; &quot; 1 предмет，引号内为空，建议补品牌或删空引号。</span></div><div class="warnbox danger"><b>🔴 必看冲突｜自动核对：描述件数 16 ≠ 包装件数 1</b><span>description 写 16 件，characteristics 包装件数写 1 件，货源按 1 件。三个口径不一致，请以货源规格为准核对采购/发货数量。</span></div><div class="warnbox "><b>⚠ 注意｜自动核对：描述重量 9,650g ≠ WB 卡毛重 200g</b><span>description 写 9,650 g，WB 卡 dimensions.weightBrutto=200 g，货源重量 200 g；描述明显是旧大包装数据。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">餐桌陶瓷小碟（卡写“餐桌餐具套装”，实际货源为单只小圆碟）</span><span class="ru">原文/依据：Тип: Набор столовой посуды</span></div><div class="k">颜色</div><div class="v"><span class="zh">深蓝色</span><span class="ru">原文/依据：Цвет: темно-синий / Темно-синий</span></div><div class="k">规格</div><div class="v"><span class="zh">单只小圆碟（货源规格：小圆汉碟 深蓝色）；卡标题/特征=1 件</span><span class="ru">原文/依据：Количество предметов в упаковке: 1</span></div><div class="k">数量</div><div class="v"><span class="zh">1 件（单只）</span><span class="ru">原文/依据：1 предмет / 1</span></div><div class="k">件数</div><div class="v"><span class="zh">描述仍写 16 件/4 人份——与标题/特征/货源均冲突，不要按 16 件套买</span><span class="ru">原文/依据：Количество предметов: 16 / Количество персон: 4</span></div><div class="k">尺寸</div><div class="v"><span class="zh">货源 9×9×2.5 cm；WB 包装 9×9×3 cm；描述写 330×309×318 mm（旧 16 件套参数，冲突）</span><span class="ru">原文/依据：WB dims 9×9×3 cm; описание Размеры: 330×309×318 мм</span></div><div class="k">重量</div><div class="v"><span class="zh">货源 200 g；WB 毛重 0.2 kg；描述写 9650 g（旧 16 件套参数，冲突）</span><span class="ru">原文/依据：Вес товара, г: 9650 / WB weightBrutto 0.2 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">炻瓷（石质陶瓷）</span><span class="ru">原文/依据：Каменная керамика</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">日式餐桌小圆陶瓷碟（蘸料/小菜碟），单只装，不是 16 件套。</span><span class="ru">原文/依据：Вид посуды для сервировки: Сервиз обеденный</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">日式陶瓷餐具分格盘九宫格餐盘圆形调味碟寿司日料酱料子餐厅商用</div>
+          <div class="k">规格名</div><div class="v"><b>小圆汉碟 深蓝色</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥2.2</b> / 件（台账 ¥2.2）</div>
+          <div class="k">重量/三边</div><div class="v">200 g · 三边 9×9×2.5 cm</div>
+          <div class="k">国内运费</div><div class="v">¥3（台账 ¥3）</div>
+          <div class="k">offerId</div><div class="v">1064168246410</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 1064168246410 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/1064168246410.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 1064168246410） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥2.2（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥3（1688 MTOP freight postFeeValue 2026-12-31）</div><div><b>台账重量：</b>200 g（1688 MTOP pieceWeightScale 2026-12-31 skuId=6276563850152）</div><div><b>台账规格：</b>小圆汉碟 深蓝色</div><div><b>台账 vendor/nm：</b>w1-HOME-1641442229 / 2761911795</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 方案 nmID 为空，按台账/订单 nmID 2761911795 对齐</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: Ozon卡16 -&gt; 货源规格未标件数按单件1（如货源实发多件需人工确认；按1改卡）；标题: 标题数量按货源写；标题要点按货源规格: 小圆汉碟 深蓝色；规格名: 小圆汉碟 深蓝色</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_next4/card_update_plans/1641442229.json · 日式陶瓷餐具分格盘九宫格餐盘圆形调味碟寿司日料酱料子餐厅商用</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">日式陶瓷餐具分格盘九宫格餐盘圆形调味碟寿司日料酱料子餐厅商用</div>
+          <div class="k">应买规格</div><div class="v"><b>小圆汉碟 深蓝色（单只）</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 颜色,材质；未标注: 品类,件数,尺寸；数量不一致: Ozon卡写16, 货源实际1 -&gt; 卡数量改1</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_next4/ozon/1641442229.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>HomeHaven</td><td><b>6635461523</b></td><td class="num">1 件</td><td class="num">727 ₽</td><td>2027-01-02 01:48:04</td><td><span class="pill wait">new / waiting</span></td></tr><tr><td>HomeHaven</td><td><b>6635504288</b></td><td class="num">1 件</td><td class="num">727 ₽</td><td>2027-01-02 02:00:05</td><td><span class="pill wait">new / waiting</span></td></tr><tr><td>HomeHaven</td><td><b>6635506484</b></td><td class="num">1 件</td><td class="num">727 ₽</td><td>2027-01-02 02:00:41</td><td><span class="pill wait">new / waiting</span></td></tr><tr><td>HomeHaven</td><td><b>6635697246</b></td><td class="num">1 件</td><td class="num">727 ₽</td><td>2027-01-02 02:55:48</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 4 单</th><th></th><th class="num">4 件</th><th class="num">2,908 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27619/part2761911/2761911795/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Набор посуды столовой &quot; &quot; 1 предмет<span class="zh">中译：餐桌餐具套装 &quot; &quot;，1 件（引号内品牌名为空）</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">餐桌餐具套装 &quot; &quot;，1 件。类型：餐桌餐具套装；适用人数：4；件数：16；商品重量：9650 克；材质：炻瓷（石质陶瓷）；颜色：深蓝色；产地：中国；生产方式：工厂制造；餐具类别：正餐套装。</span></div><div class="ruline">Тип: Набор столовой посуды<span class="zh">中译：类型：餐桌餐具套装</span></div><div class="ruline">Количество персон: 4<span class="zh">中译：适用人数：4</span></div><div class="ruline">Количество предметов: 16<span class="zh">中译：件数：16</span></div><div class="ruline">Вес товара, г: 9650<span class="zh">中译：商品重量（克）：9650</span></div><div class="ruline">Материал: Каменная керамика<span class="zh">中译：材质：炻瓷（石质陶瓷）</span></div><div class="ruline">Цвет: Темно-синий<span class="zh">中译：颜色：深蓝色</span></div><div class="ruline">Страна-изготовитель: Китай<span class="zh">中译：产地：中国</span></div><div class="ruline">Вид выпуска товара: Фабричное производство<span class="zh">中译：生产方式：工厂制造</span></div><div class="ruline">Вид посуды для сервировки: Сервиз обеденный<span class="zh">中译：餐具类别：正餐餐具套装</span></div></div><div style="margin-top:8px"><b>characteristics（特征）</b><table><thead><tr><th>字段（俄/中）</th><th>值（俄/中）</th></tr></thead><tbody><tr><td>Материал изделия<div class="sub">材质</div></td><td>Каменная керамика<div class="sub">炻瓷（石质陶瓷）</div></td></tr><tr><td>Цвет<div class="sub">颜色</div></td><td>темно-синий<div class="sub">深蓝色</div></td></tr><tr><td>Количество предметов в упаковке<div class="sub">包装内件数</div></td><td>1<div class="sub">1</div></td></tr></tbody></table></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066827722813</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>9×9×3 cm；毛重 0.2 kg</div><div class="ru-muted">现行卡 updatedAt：2027-01-01T01:35:48.217258Z · nmID 2761911795 · vendorCode w1-HOME-1641442229</div><div class="ruline"><b>Ozon 原始 h1：</b>Набор посуды столовой APOLLO &quot;Sky&quot; 16 предметов<span class="zh">中译：餐桌餐具套装 APOLLO &quot;Sky&quot; 16 件套（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+1641442229
+Тип
+Набор столовой посуды
+Количество персон
+4
+Количество предметов
+16
+Размеры, мм
+330x309x318
+Вес товара, г
+9650
+Материал
+Каменная керамика
+Цвет
+Темно-синий
+Страна-изготовитель
+Китай
+Вид выпуска товара
+Фабричное производство
+Вид посуды для сервировки
+Сервиз обеденный
+Особенности посуды: Можно использовать в СВЧ-печи, Можно мыть в посудомоечной машине
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<article class="card" id="g-1435672260">
+  <div class="card-head">
+    <img class="mainimg" loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/1.webp" alt="WB 主图 nmID 2761619357">
+    <div>
+      <div class="tags">
+        <span class="tag store">Nestory</span>
+        <span class="tag">订单 1 单</span>
+        <span class="tag">nmID 2761619357</span>
+        <span class="tag">SKU 1435672260</span>
+        <span class="tag danger">🔴 冲突 2 条</span>
+      </div>
+      <div class="ru-title">RU（WB 现行卡）：Мини-парник для рассады с фитолампой, набор 5 комплектов по</div>
+      <div class="zh-title">育苗迷你温室（带植物补光灯），5 套组合（现行标题截断：по…）</div>
+      <div class="zh-desc">育苗迷你温室（带植物补光灯），5 套组合… 类型：育苗套装；穴孔数：60；容量：1.3 升；单件商品内数量：5；尺寸：18.5×14.5×16 mm；颜色：透明+深绿色；产地：中国；包装内数量：5；保修：3 个月。</div>
+    </div>
+  </div>
+  <div class="warnings"><div class="warnbox danger"><b>🔴 必看冲突｜不能按 5 套 / 60 格采购，货源是单套 12 孔</b><span>卡标题/描述写「набор 5 комплектов по 12 ячеек」「Единиц в одном товаре: 5」「Количество в упаковке, шт: 5」「Количество ячеек, шт: 60」，但货源规格「【方形】绿色 12 孔」¥1.10 是单件 1 套 12 孔。按 5 套下单成本差 5 倍/发货数量不足。</span></div><div class="warnbox "><b>⚠ 注意｜标题被截断</b><span>现行标题停在「…набор 5 комплектов по」，句尾不完整（缺 12 ячеек / LED 等）。</span></div><div class="warnbox info"><b>ℹ 提示｜描述含 LED 补光灯/定时器/通风，但货源规格仅写 12 孔育苗盒</b><span>货源标题为「12孔育苗套装…带盖排气…」未明确含 LED/定时器；需核对 1688 实物是否含灯/定时器，避免漏配。</span></div><div class="warnbox danger"><b>🔴 必看冲突｜自动核对：描述件数 5 ≠ 货源单件 1</b><span>description 写 5 件，货源规格按 1 件（单件）。不要按描述件数采购。</span></div></div>
+  <div class="sec">
+    <h3>① 参数中译 <span class="num">（WB 现行卡 + 货源对齐；类型/颜色/规格/数量/件数/尺寸/重量/材质/用途）</span></h3>
+    <div class="params"><div class="k">类型</div><div class="v"><span class="zh">育苗套装（12 孔育苗盒）</span><span class="ru">原文/依据：Тип: Набор для рассады</span></div><div class="k">颜色</div><div class="v"><span class="zh">透明+深绿色（货源规格：绿色 12 孔；颜色待核对实物）</span><span class="ru">原文/依据：Цвет: Прозрачный, темно-зеленый</span></div><div class="k">规格</div><div class="v"><span class="zh">货源规格【方形】绿色 12 孔（单件 1 套）；卡写 5 件/5 套——冲突</span><span class="ru">原文/依据：Единиц в одном товаре: 5 / Количество в упаковке, шт: 5</span></div><div class="k">数量</div><div class="v"><span class="zh">1 套（货源按单件；卡写 5 套）</span><span class="ru">原文/依据：набор 5 комплектов / 5</span></div><div class="k">件数</div><div class="v"><span class="zh">货源 12 孔/套；卡写 60 格（=5 套×12 孔，按 5 套算）</span><span class="ru">原文/依据：Количество ячеек, шт: 60</span></div><div class="k">尺寸</div><div class="v"><span class="zh">货源 18.5×11×14.5 cm；WB 包装 19×11×15 cm；描述 18.5×14.5×16 mm</span><span class="ru">原文/依据：Размеры, мм: 18.5×14.5×16; WB dims 19×11×15 cm</span></div><div class="k">重量</div><div class="v"><span class="zh">货源 120 g；WB 毛重 0.12 kg（一致）</span><span class="ru">原文/依据：WB weightBrutto 0.12 kg</span></div><div class="k">材质</div><div class="v"><span class="zh">ABS 塑料</span><span class="ru">原文/依据：ABS пластик</span></div><div class="k">用途一句话</div><div class="v"><span class="zh">带 LED 补光/定时/通风的窗台育苗盒；货源是单套 12 孔，不是 5 套组合。</span><span class="ru">原文/依据：для рассады, с фитолампой, для подоконника</span></div></div>
+  </div>
+  <div class="sec">
+    <h3>② 选定 1688 货源 <span class="num">（与核对台账对齐）</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>该买什么</h4>
+        <div class="kv">
+          <div class="k">中文品名</div><div class="v">12孔育苗套装加厚跨境塑料专用盆带盖排气大号园艺工具大保温盒子</div>
+          <div class="k">规格名</div><div class="v"><b>【方形】绿色12孔</b></div>
+          <div class="k">采购价</div><div class="v"><b>¥1.1</b> / 件（台账 ¥1.1）</div>
+          <div class="k">重量/三边</div><div class="v">120 g · 三边 18.5×11×14.5 cm</div>
+          <div class="k">国内运费</div><div class="v">¥2.6（台账 ¥2.6）</div>
+          <div class="k">offerId</div><div class="v">1011580832097</div>
+          <div class="k">供应商</div><div class="v">1688 供应商名称未记录（以 offerId 1011580832097 为准）</div>
+          <div class="k">方案件数</div><div class="v">1 件（方案按单件推断）</div>
+        </div>
+        <a class="buybtn" href="https://detail.1688.com/offer/1011580832097.html" target="_blank" rel="noopener noreferrer">打开 1688 货源页（offerId 1011580832097） ↗</a>
+        <div class="ledger"><div><b>台账：</b>采购价核实-2026-12-31.json</div><div><b>采购价：</b>¥1.1（台账核对日 2026-12-31）</div><div><b>国内运费：</b>¥2.6（1688 MTOP freight postFeeValue 2026-12-31）</div><div><b>台账重量：</b>120 g（1688 MTOP pieceWeightScale 2026-12-31 skuId=6150703264472）</div><div><b>台账规格：</b>【方形】绿色12孔</div><div><b>台账 vendor/nm：</b>w1-NEST-1435672260 / 2761619357</div><div style="margin-top:6px"><b>方案-台账对齐：</b><div>• 方案 nmID 为空，按台账/订单 nmID 2761619357 对齐</div></div></div>
+        <div class="ledger"><b>方案建议改卡：</b>数量: Ozon卡5 -&gt; 货源规格未标件数按单件1（如货源实发多件需人工确认；按1改卡）；标题: 标题数量按货源写；标题要点按货源规格: 【方形】绿色12孔；规格名: 【方形】绿色12孔</div>
+        <div class="ledger"><b>方案来源：</b>work/aibuy_next4/card_update_plans/1435672260.json · 12孔育苗套装加厚跨境塑料专用盆带盖排气大号园艺工具大保温盒子</div>
+      </div>
+      <div class="box">
+        <h4>核对备注（审校）</h4>
+        <div class="kv">
+          <div class="k">货源品</div><div class="v">12 孔育苗套装加厚跨境塑料专用盆带盖排气大号园艺工具大保温盒子</div>
+          <div class="k">应买规格</div><div class="v"><b>【方形】绿色 12 孔（单件）</b></div>
+          <div class="k">方案相似度</div><div class="v" style="font-size:12px;color:#526779">品类词校验通过(命中同品类词)；与Ozon一致项: 颜色,材质；未标注: 品类,件数,格数,尺寸,容量,配件:盖子；数量不一致: Ozon卡写5, 货源实际1 -&gt; 卡数量改1</div>
+          <div class="k">Ozon 采集</div><div class="v" style="font-size:12px;color:#526779">work/aibuy_next4/ozon/1435672260.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>④ 订单信息 <span class="num">（最新订单监控；件数按每单 1 件）</span></h3>
+    <div class="orders-wrap"><table>
+<thead><tr><th>店铺</th><th>订单号</th><th class="num">件数</th><th class="num">实付</th><th>下单时间（北京）</th><th>状态（supplier / wb）</th></tr></thead>
+<tbody><tr><td>Nestory</td><td><b>6636340282</b></td><td class="num">1 件</td><td class="num">696 ₽</td><td>2027-01-02 07:49:11</td><td><span class="pill wait">new / waiting</span></td></tr></tbody>
+<tfoot><tr><th>本卡合计 1 单</th><th></th><th class="num">1 件</th><th class="num">696 ₽</th><th colspan="2"></th></tr></tfoot>
+</table></div>
+  </div>
+  <details>
+    <summary>③ 查看 WB 买家看到的现行卡原文（图片/标题/描述/特征/sizes/dimensions）</summary>
+    <div class="inner"><div class="gallery"><a href="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/1.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/c516x688/1.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/2.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/c516x688/2.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/3.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/c516x688/3.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/4.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/c516x688/4.webp" alt="WB图"></a><a href="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/big/5.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="https://basket-64.wbbasket.ru/vol27616/part2761619/2761619357/images/c516x688/5.webp" alt="WB图"></a></div><div class="ruline"><b>title（原文）</b>：Мини-парник для рассады с фитолампой, набор 5 комплектов по<span class="zh">中译：育苗迷你温室（带植物补光灯），5 套组合（现行标题截断：по…）</span></div><div style="margin-top:8px"><b>description（原文 + 词典/待确认）</b><div class="ruline"><b>description 整段中译：</b><span class="zh">育苗迷你温室（带植物补光灯），5 套组合（标题截断）。类型：育苗套装；穴孔数：60；容量：1.3 升；单件商品内数量：5；尺寸：18.5×14.5×16 mm；颜色：透明+深绿色；产地：中国；包装内数量：5；保修：3 个月。</span></div><div class="ruline">Тип: Набор для рассады<span class="zh">中译：类型：育苗套装</span></div><div class="ruline">Количество ячеек, шт: 60<span class="zh">中译：穴孔数（个）：60</span></div><div class="ruline">Объем, Л: 1,3 л<span class="zh">中译：容量（升）：1.3 升</span></div><div class="ruline">Единиц в одном товаре: 5<span class="zh">中译：单件商品内数量：5</span></div><div class="ruline">Размеры, мм: 18.5×14.5×16<span class="zh">中译：尺寸（毫米）：18.5×14.5×16</span></div><div class="ruline">Цвет: Прозрачный, темно-зеленый<span class="zh">中译：颜色：透明+深绿色</span></div><div class="ruline">Страна-изготовитель: Китай<span class="zh">中译：产地：中国</span></div><div class="ruline">Количество в упаковке, шт: 5<span class="zh">中译：包装内数量（个）：5</span></div><div class="ruline">Гарантия: 3 месяца<span class="zh">中译：保修：3 个月</span></div></div><div style="margin-top:8px"><b>characteristics（特征）</b><table><thead><tr><th>字段（俄/中）</th><th>值（俄/中）</th></tr></thead><tbody><tr><td>Материал изделия<div class="sub">材质</div></td><td>ABS пластик<div class="sub">ABS 塑料</div></td></tr></tbody></table></div><div class="ruline"><b>sizes：</b>techSize=0 / wbSize=— / 条码=2066825881130</div><div class="ruline"><b>dimensions（WB 包装尺寸/毛重）：</b>19×11×15 cm；毛重 0.12 kg</div><div class="ru-muted">现行卡 updatedAt：2027-01-01T15:47:54.898952Z · nmID 2761619357 · vendorCode w1-NEST-1435672260</div><div class="ruline"><b>Ozon 原始 h1：</b>Мини-парник для рассады с фитолампой, набор 5 комплектов по 12 ячеек, LED-подсветка, таймер и вентиляция, для подоконника<span class="zh">中译：育苗迷你温室（带植物补光灯），5 套×12 孔，LED 补光、定时器、通风，窗台用（旧 Ozon 卡）</span></div><details style="border:0;padding:0;margin-top:6px"><summary>展开 Ozon 原始参数（ch）</summary><div class="inner"><div class="ru-muted" style="white-space:pre-wrap">Характеристики
+Артикул
+1435672260
+Тип
+Набор для рассады
+Количество ячеек, шт
+60
+Объем, Л
+1,3 л
+Единиц в одном товаре
+5
+Материал
+ABS пластик
+Размеры, мм
+18.5×14.5×16
+Цвет
+Прозрачный, темно-зеленый
+Страна-изготовитель
+Китай
+Количество в упаковке, шт
+5
+Гарантия
+3 месяца
+Вес товара, г
+568
+Информация о технических характеристиках, комплекте поставки, стране изготовления, внешнем виде и цвете товара носит справочный характер и основывается на последних доступных к моменту публикации сведениях</div></div></details></div>
+  </details>
+</article>
+<p class="sub" style="margin-top:14px">说明：① WB 参数来自 content API cards/list 现行卡（只读）；② 货源/采购价以 运行记录/采购价核实-2026-12-31.json 台账为准，并与 work/aibuy_next*/card_update_plans 方案对齐；③ 中文翻译来自人工审校词典 工作流程/tools/purchase_i18n_zh.json，未收录标「待确认」；④ 订单来自最新 订单监控-*.json，状态取 WB orders/status 只读回读。页面不包含任何令牌/凭据/本地路径。</p>
+</main>
+<footer>生成脚本：工作流程/tools/wb10_purchase_page.py · 中文词典：工作流程/tools/purchase_i18n_zh.json · 数据：运行记录/WB十店监控/订单监控-*.json、运行记录/采购价核实-2026-12-31.json、work/aibuy_next*/ozone 与 card_update_plans、WB content/marketplace API 只读。仅只读展示，未写 WB、未改价/库存/卡。</footer>
+</body></html>
