@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102f36"><title>订单明细 · WB 运营台</title>
+<style>
+:root{--ink:#172e40;--muted:#526779;--line:#dee6ec;--teal:#00776b;--ground:#f4f7fa;--sand:#fff3d9;--warm:#854408;--tint:#e1f5ef;--radius:16px;--elevation:0 2px 3px #162e4004,0 7px 18px #172e4006}
+*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;color:var(--ink);background:var(--ground);font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.wrap,main{max-width:1440px;margin:auto;padding:0 32px}
+.wrap,.flex,.row,.between,nav{display:flex;align-items:center;gap:12px}
+.wrap{height:72px;gap:44px}
+.between{justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:18px;white-space:nowrap;letter-spacing:-.5px}
+.brand svg{width:36px;height:36px}.brand b{font-size:21px}
+nav{gap:4px;overflow:auto;scrollbar-width:none}
+nav a{color:var(--muted);font-weight:600;white-space:nowrap;padding:9px 15px;border-radius:10px}
+nav a:hover,nav a.active{background:var(--tint);color:#00645a;text-decoration:none}
+header .flag{margin-left:auto;white-space:nowrap}
+main{padding-bottom:80px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.03em}h2{font-size:18px;letter-spacing:-.4px}
+small,.sub,footer{font-size:13px;color:var(--muted)}
+.intro{margin:26px 0 19px}
+.box{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--elevation);min-width:0;padding:20px 23px;margin-top:18px}
+.flag{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;background:var(--tint);color:#036559;line-height:1.5;white-space:nowrap}
+.flag.warn{background:var(--sand);color:var(--warm)}
+.flag.muted{background:#edf2f5;color:#48616d}
+.flag.blocked{background:#ffebec;color:#a02a36}
+.banner{padding:12px 15px;border:1px solid #f4d5a9;border-radius:12px;margin-top:14px;font-size:13px;background:#fffaf0;color:#6b3a0a}
+.banner b{margin-right:6px}
+.metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:16px}
+.metric{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--elevation)}
+.metric strong{font-size:23px;display:block;line-height:1.45;letter-spacing:-.5px}
+.metric .sub{font-weight:600;font-size:12px}
+.metric.profit strong{color:#00776b}.metric.buffer strong{color:#854408}
+.controls{margin-left:auto;gap:10px;flex-wrap:wrap}
+.controls select,.controls input{font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.controls input{width:190px}
+.table{overflow:auto;margin:14px -6px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;background:#fff}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f8fafc;font-size:12px;color:var(--muted);font-weight:700;z-index:1}
+td .sub{font-size:11px;display:block}
+tbody tr:hover{background:#f9fcfb}
+tbody tr.supp td{background:#fffbf2}
+tbody tr.supp:hover{background:#fff7e4}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;background:var(--tint);color:#036559}
+.pill.wait{background:var(--sand);color:var(--warm)}
+.pill.hist{background:#edf2f5;color:#48616d}
+.title-cell{max-width:320px;white-space:normal;min-width:200px;line-height:1.45}
+.note{color:var(--muted);font-size:12px;line-height:1.7}
+footer{max-width:1440px;margin:auto;padding:22px 32px 60px;color:var(--muted);font-size:12px}
+.totals td{font-weight:700;background:#f8fafc}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.wrap,main{padding:0 16px}.wrap{gap:14px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{margin-left:0}.controls input{width:140px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123c4b"/><path d="M8 24V15M15 24V9M22 24v-6M29 24V12" stroke="#88e6ce" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>WB</b> 运营台</span></div><nav aria-label="页面导航"><a href="index.html">十店总览</a><a href="selection.html">选品池</a><a class="active" href="orders.html" aria-current="page">订单明细</a></nav><span class="flag muted">只读</span></div></header>
+<main>
+<div class="intro between"><div><h1>订单明细</h1><div class="sub">每个订单的下单价格、核实成本、佣金/VAT、下单口径利润与履约状态（只读，不写 WB）。</div></div><div class="sub" style="text-align:right">生成时间 2027-01-02 10:20:00<br>最新监控：订单监控-2027-01-02-092015.json（2027-01-02 09:20:15） · 历史监控文件 71 份 · 历史累计出现订单 11 单 · 状态实时回读 2027-01-02 10:20:00</div></div>
+<div class="banner"><b>口径提醒</b>「下单口径」= final₽ ÷ 12.3578 × (1 − 佣金% − 0.8%) ÷ 1.22 − 成本（采购+国内补差+固定12+国际运费）。<b>退货缓冲（成本×15%）不算已实现利润</b>，只是价格里预留的风险垫；WB 结算报表当前未生成（204），最终利润以结算口径为准。「已核实」6 单来自监控核实成本，黄色行 4 单按《采购价核实-2026-12-31.json》台账补算。</div>
+<div class="metrics">
+<div class="metric"><span class="sub">当前待备货单数</span><strong>10</strong><span class="sub">核实成本 10 单（台账补算 4）</span></div>
+<div class="metric"><span class="sub">总实收（final ₽）</span><strong>6,825 ₽</strong><span class="sub">按核算汇率 12.3578 折算</span></div>
+<div class="metric"><span class="sub">总成本 ¥</span><strong>252.00</strong><span class="sub">采购+补差+固定12+国际运费</span></div>
+<div class="metric"><span class="sub">总净回款 ¥</span><strong>334.66</strong><span class="sub">扣 VAT、佣金、0.8% 收单费</span></div>
+<div class="metric profit"><span class="sub">下单口径总利润（含缓冲）</span><strong>82.66</strong><span class="sub">¥ · 预估，未结算</span></div>
+<div class="metric buffer"><span class="sub">其中：退货缓冲（成本×15%）</span><strong>37.80</strong><span class="sub">¥ · 不算已实现利润</span></div>
+<div class="metric profit"><span class="sub">扣缓冲后利润</span><strong>44.86</strong><span class="sub">¥ · 若顺利签收的毛利基础</span></div>
+</div>
+<div class="box">
+<div class="between"><div><h2>当前待备货订单明细（最新监控 10 单）</h2><p class="sub">按订单时间倒序/筛选查看；利润为下单口径预估，含 15% 退货缓冲。</p></div>
+<div class="controls"><select id="storeFilter" aria-label="按店铺筛选"><option value="">全部店铺</option><option value="CozyNest">CozyNest</option><option value="HomeHaven">HomeHaven</option><option value="HomeNest">HomeNest</option><option value="Nestory">Nestory</option><option value="PureNest">PureNest</option></select><select id="statusFilter" aria-label="按成本来源筛选"><option value="">全部成本状态</option><option value="supp">台账补算 4 单</option><option value="ok">监控已核算</option><option value="unverified">未核实</option></select><input id="q" placeholder="搜订单号 / SKU / 商品名" aria-label="搜索"></div></div>
+<div class="table"><table>
+<thead><tr><th>订单号</th><th>下单时间（北京）</th><th>店铺</th><th>商品名 / nmID / vendorCode</th><th>nmID</th><th>vendorCode</th><th class="num">售价 final₽</th><th class="num">采购价</th><th>重量 / 国际运费</th><th>佣金</th><th class="num">VAT</th><th class="num">净回款</th><th class="num">净利润(下单口径)</th><th class="num">退货缓冲</th><th class="num">扣缓冲后</th><th>成本是否核实</th><th>履约状态</th></tr></thead>
+<tbody id="orderBody"><tr data-store="Nestory" data-status="ok">
+<td><b>6636340282</b></td>
+<td>2027-01-02 07:49:11</td>
+<td>Nestory</td>
+<td><div class="title-cell"><b>带植物灯迷你育苗温室</b><span class="sub" style="white-space:normal">Мини-парник для рассады с фитолампой, набор 5 комплектов по 12 ячеек, LED-подсветка, таймер и вентиляция, для подоконника</span><span class="sub">SKU 1435672260</span></div></td>
+<td>2761619357</td>
+<td>w1-NEST-1435672260</td>
+<td class="num">696 ₽</td>
+<td class="num">¥1.10<span class="sub">¥1.10 + 运费¥2.60（补差¥0.00）</span></td>
+<td>120 g / ¥13.60</td>
+<td>25%<span class="sub">佣金+收单 ¥11.91</span></td>
+<td class="num">¥10.16</td>
+<td class="num">¥34.25</td>
+<td class="num"><b>¥7.55</b></td>
+<td class="num">¥4.01</td>
+<td class="num">¥3.55</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr data-store="HomeHaven" data-status="ok">
+<td><b>6635697246</b></td>
+<td>2027-01-02 02:55:48</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>16件套餐桌碗盘套装 APOLLO Sky</b><span class="sub" style="white-space:normal">Набор посуды столовой APOLLO &quot;Sky&quot; 16 предметов</span><span class="sub">SKU 1641442229</span></div></td>
+<td>2761911795</td>
+<td>w1-HOME-1641442229</td>
+<td class="num">727 ₽</td>
+<td class="num">¥2.20<span class="sub">¥2.20 + 运费¥3.00（补差¥0.00）</span></td>
+<td>200 g / ¥13.60</td>
+<td>26%<span class="sub">佣金+收单 ¥12.92</span></td>
+<td class="num">¥10.61</td>
+<td class="num">¥35.30</td>
+<td class="num"><b>¥7.50</b></td>
+<td class="num">¥4.17</td>
+<td class="num">¥3.33</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr data-store="HomeHaven" data-status="ok">
+<td><b>6635506484</b></td>
+<td>2027-01-02 02:00:41</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>16件套餐桌碗盘套装 APOLLO Sky</b><span class="sub" style="white-space:normal">Набор посуды столовой APOLLO &quot;Sky&quot; 16 предметов</span><span class="sub">SKU 1641442229</span></div></td>
+<td>2761911795</td>
+<td>w1-HOME-1641442229</td>
+<td class="num">727 ₽</td>
+<td class="num">¥2.20<span class="sub">¥2.20 + 运费¥3.00（补差¥0.00）</span></td>
+<td>200 g / ¥13.60</td>
+<td>26%<span class="sub">佣金+收单 ¥12.92</span></td>
+<td class="num">¥10.61</td>
+<td class="num">¥35.30</td>
+<td class="num"><b>¥7.50</b></td>
+<td class="num">¥4.17</td>
+<td class="num">¥3.33</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr data-store="HomeHaven" data-status="ok">
+<td><b>6635504288</b></td>
+<td>2027-01-02 02:00:05</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>16件套餐桌碗盘套装 APOLLO Sky</b><span class="sub" style="white-space:normal">Набор посуды столовой APOLLO &quot;Sky&quot; 16 предметов</span><span class="sub">SKU 1641442229</span></div></td>
+<td>2761911795</td>
+<td>w1-HOME-1641442229</td>
+<td class="num">727 ₽</td>
+<td class="num">¥2.20<span class="sub">¥2.20 + 运费¥3.00（补差¥0.00）</span></td>
+<td>200 g / ¥13.60</td>
+<td>26%<span class="sub">佣金+收单 ¥12.92</span></td>
+<td class="num">¥10.61</td>
+<td class="num">¥35.30</td>
+<td class="num"><b>¥7.50</b></td>
+<td class="num">¥4.17</td>
+<td class="num">¥3.33</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr data-store="HomeHaven" data-status="ok">
+<td><b>6635461523</b></td>
+<td>2027-01-02 01:48:04</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>16件套餐桌碗盘套装 APOLLO Sky</b><span class="sub" style="white-space:normal">Набор посуды столовой APOLLO &quot;Sky&quot; 16 предметов</span><span class="sub">SKU 1641442229</span></div></td>
+<td>2761911795</td>
+<td>w1-HOME-1641442229</td>
+<td class="num">727 ₽</td>
+<td class="num">¥2.20<span class="sub">¥2.20 + 运费¥3.00（补差¥0.00）</span></td>
+<td>200 g / ¥13.60</td>
+<td>26%<span class="sub">佣金+收单 ¥12.92</span></td>
+<td class="num">¥10.61</td>
+<td class="num">¥35.30</td>
+<td class="num"><b>¥7.50</b></td>
+<td class="num">¥4.17</td>
+<td class="num">¥3.33</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr class="supp" data-store="CozyNest" data-status="supp">
+<td><b>6635219852</b></td>
+<td>2027-01-02 00:39:24</td>
+<td>CozyNest</td>
+<td><div class="title-cell"><b>真空压缩收纳袋 20只装</b><span class="sub">SKU 5799081554</span></div></td>
+<td>2733479389</td>
+<td>w1-COZY-5799081554</td>
+<td class="num">590 ₽</td>
+<td class="num">¥1.05<span class="sub">¥1.05 + 运费¥3.50（补差¥0.00）</span></td>
+<td>37 g / ¥7.80</td>
+<td>24%<span class="sub">佣金+收单 ¥9.71</span></td>
+<td class="num">¥8.61</td>
+<td class="num">¥29.43</td>
+<td class="num"><b>¥8.58</b></td>
+<td class="num">¥3.13</td>
+<td class="num">¥5.45</td>
+<td><span class="flag warn">已核实</span><span class="sub">台账补算（采购价核实-2026-12-31.json）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr data-store="PureNest" data-status="ok">
+<td><b>6634874679</b></td>
+<td>2027-01-01 23:02:09</td>
+<td>PureNest</td>
+<td><div class="title-cell"><b>缝隙清洁伸缩拖把/除尘刷</b><span class="sub" style="white-space:normal">Швабра для труднодоступных мест гибкая ультратонкая, телескопическая щетка для пыли и уборки под мебелью</span><span class="sub">SKU 5763210178</span></div></td>
+<td>2761443568</td>
+<td>w1-PURE-5763210178</td>
+<td class="num">565 ₽</td>
+<td class="num">¥0.45<span class="sub">¥0.45 + 运费¥1.00（补差¥0.00）</span></td>
+<td>20 g / ¥7.80</td>
+<td>23%<span class="sub">佣金+收单 ¥8.92</span></td>
+<td class="num">¥8.24</td>
+<td class="num">¥28.56</td>
+<td class="num"><b>¥8.31</b></td>
+<td class="num">¥3.04</td>
+<td class="num">¥5.27</td>
+<td><span class="flag">已核实</span><span class="sub">监控已核算（选用核实成本）</span><span class="sub">补差 ¥0.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr class="supp" data-store="HomeHaven" data-status="supp">
+<td><b>6634391852</b></td>
+<td>2027-01-01 20:46:06</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>宽齿单排梳 22.5×5cm</b><span class="sub">SKU 5323125388</span></div></td>
+<td>2739654120</td>
+<td>w1-HOME-5323125388</td>
+<td class="num">696 ₽</td>
+<td class="num">¥4.10<span class="sub">¥1.10 + 运费¥7.00（补差¥3.00）</span></td>
+<td>50 g / ¥7.80</td>
+<td>25%<span class="sub">佣金+收单 ¥11.91</span></td>
+<td class="num">¥10.16</td>
+<td class="num">¥34.25</td>
+<td class="num"><b>¥10.35</b></td>
+<td class="num">¥3.59</td>
+<td class="num">¥6.77</td>
+<td><span class="flag warn">已核实</span><span class="sub">台账补算（采购价核实-2026-12-31.json）</span><span class="sub">补差 ¥3.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr class="supp" data-store="HomeHaven" data-status="supp">
+<td><b>6634391850</b></td>
+<td>2027-01-01 20:46:06</td>
+<td>HomeHaven</td>
+<td><div class="title-cell"><b>宽齿单排梳 22.5×5cm</b><span class="sub">SKU 5323125388</span></div></td>
+<td>2739654120</td>
+<td>w1-HOME-5323125388</td>
+<td class="num">696 ₽</td>
+<td class="num">¥4.10<span class="sub">¥1.10 + 运费¥7.00（补差¥3.00）</span></td>
+<td>50 g / ¥7.80</td>
+<td>25%<span class="sub">佣金+收单 ¥11.91</span></td>
+<td class="num">¥10.16</td>
+<td class="num">¥34.25</td>
+<td class="num"><b>¥10.35</b></td>
+<td class="num">¥3.59</td>
+<td class="num">¥6.77</td>
+<td><span class="flag warn">已核实</span><span class="sub">台账补算（采购价核实-2026-12-31.json）</span><span class="sub">补差 ¥3.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr><tr class="supp" data-store="HomeNest" data-status="supp">
+<td><b>6634060494</b></td>
+<td>2027-01-01 19:16:46</td>
+<td>HomeNest</td>
+<td><div class="title-cell"><b>不锈钢带盖碗 5L</b><span class="sub">SKU 1866087431</span></div></td>
+<td>2758091557</td>
+<td>w1-HOME-1866087431-R2</td>
+<td class="num">674 ₽</td>
+<td class="num">¥5.40<span class="sub">¥3.40 + 运费¥6.00（补差¥2.00）</span></td>
+<td>91 g / ¥7.80</td>
+<td>26%<span class="sub">佣金+收单 ¥11.98</span></td>
+<td class="num">¥9.84</td>
+<td class="num">¥32.72</td>
+<td class="num"><b>¥7.52</b></td>
+<td class="num">¥3.78</td>
+<td class="num">¥3.74</td>
+<td><span class="flag warn">已核实</span><span class="sub">台账补算（采购价核实-2026-12-31.json）</span><span class="sub">补差 ¥2.00 · 固定12</span></td>
+<td><span class="pill wait">new / waiting</span></td>
+</tr></tbody>
+<tfoot><tr class="totals"><td colspan="6">当前合计（10 单）</td><td class="num">6,825 ₽</td><td class="num">成本合计 ¥252.00</td><td colspan="2">VAT ¥99.59 · 佣金+收单 ¥118.03</td><td class="num">¥334.66</td><td class="num">利润 ¥82.66</td><td class="num">缓冲 ¥37.80</td><td class="num">扣后 ¥44.86</td><td colspan="2">核实 10/10</td></tr></tfoot>
+</table></div>
+<p class="note" style="margin-top:12px">注：退货缓冲 = 单均成本（采购+补差+固定12+国际运费）× 15%（用户 2026-12-28 定的风险垫，非实测退货率）；<b>它已包含在售价里，但不能算已实现利润</b>。合计按未四舍五入原值汇总后保留两位，分项四舍五入可能差 0.01。VAT、佣金按核算汇率 12.3578 折人民币展示。履约状态为 WB 只读回读的 supplierStatus / wbStatus（new / waiting = 待打包备货）。</p>
+</div>
+
+<div class="box">
+<div class="between"><div><h2>历史巡检单（不在最新待备货列表）</h2>
+<p class="sub">历史监控文件里出现、但最新一次 <code>orders/new</code> 已不包含的订单（可能已发货/取消/转状态），共 1 单，不计入上方当前汇总。</p></div></div>
+<div class="table"><table>
+<thead><tr><th>订单号</th><th>下单时间（北京）</th><th>店铺</th><th>商品</th><th>nmID</th><th>vendorCode</th><th class="num">售价(final₽)</th><th class="num">采购价</th><th>重量/国际运费</th><th>佣金</th><th class="num">VAT</th><th class="num">净回款</th><th class="num">净利润</th><th class="num">退货缓冲</th><th class="num">扣缓冲后</th><th>成本是否核实</th><th>履约状态</th></tr></thead>
+<tbody><tr data-store="BrightNest" data-status="unverified">
+<td><b>6625097842</b><span class="flag muted">历史巡检单</span></td>
+<td>2026-12-29 20:31:05</td>
+<td>BrightNest</td>
+<td><div class="title-cell"><span class="sub" style="white-space:normal">Starlek валик массажный для спины 60 см, фиолетовый, ролик</span><span class="sub">SKU —</span></div></td>
+<td>2690444251</td>
+<td>wh-5C590FF8/4864466719</td>
+<td class="num">893 ₽</td>
+<td class="num">—</td>
+<td>—</td>
+<td>—</td>
+<td class="num">—</td>
+<td class="num">—</td>
+<td class="num"><b>—</b></td>
+<td class="num">—</td>
+<td class="num">—</td>
+<td><span class="flag blocked">未核实</span><span class="sub">未核实：成本未核实(选品池无此sku)</span></td>
+<td><span class="pill wait">confirm / waiting</span></td>
+</tr></tbody></table></div>
+</div>
+</main>
+<footer>数据：运行记录/WB十店监控/订单监控-*.json（最新+历史）、运行记录/采购价核实-2026-12-31.json、WB orders/status 只读回读。脚本：工作流程/tools/wb10_orders_page.py。仅只读展示，不含任何写操作。</footer>
+<script>
+(function(){
+  var s=document.getElementById('storeFilter'),st=document.getElementById('statusFilter'),q=document.getElementById('q'),body=document.getElementById('orderBody');
+  if(!s||!body)return;
+  function apply(){var sv=s.value,stv=st.value,kw=(q.value||'').trim().toLowerCase();
+    Array.prototype.forEach.call(body.rows,function(tr){
+      var ok=(!sv||tr.dataset.store===sv)&&(!stv||tr.dataset.status===stv)&&(!kw||tr.textContent.toLowerCase().indexOf(kw)>=0);
+      tr.style.display=ok?'':'none';
+    });
+  }
+  s.addEventListener('change',apply);st.addEventListener('change',apply);q.addEventListener('input',apply);
+})();
+</script>
+</body></html>
